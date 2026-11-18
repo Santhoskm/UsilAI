@@ -24,7 +24,6 @@
         <router-link to="/ocr" class="nav-link" active-class="active">OCR</router-link>
         <router-link to="/audio" class="nav-link" active-class="active">Audio</router-link>
         <router-link to="/subtitle" class="nav-link" active-class="active">Subtitles</router-link>
-        <router-link to="/admin" class="nav-link" active-class="active">Admin</router-link>
       </div>
 
       <!-- Right Section -->
@@ -71,10 +70,6 @@
             <router-link to="/editor" class="dropdown-item" @click="showUserMenu = false">
               <span class="dropdown-icon">📄</span>
               <span>Tamil Documents</span>
-            </router-link>
-            <router-link to="/admin" class="dropdown-item" @click="showUserMenu = false">
-              <span class="dropdown-icon">⚙️</span>
-              <span>Admin Console</span>
             </router-link>
             <div class="dropdown-divider"></div>
             <button @click="handleLogout" class="dropdown-item logout-action">

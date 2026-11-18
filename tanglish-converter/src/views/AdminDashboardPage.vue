@@ -77,13 +77,6 @@
             <span v-else>Sign In to Admin Portal</span>
           </button>
         </form>
-
-        <div class="login-footer">
-          <p class="credential-tip">
-            Default credentials: ID: <code>admin</code> | Password: <code>admin123</code> (Configurable in .env or Settings).
-          </p>
-          <a href="/" class="return-home-link">← Return to Main Application</a>
-        </div>
       </div>
     </div>
 
@@ -1367,7 +1360,7 @@ onMounted(async () => {
 
 /* Login Gate Screen */
 .login-gate-wrapper {
-  min-height: calc(100vh - 80px);
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;

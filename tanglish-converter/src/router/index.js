@@ -51,7 +51,8 @@ const routes = [
     {
         path: '/admin',
         name: 'AdminDashboard',
-        component: AdminDashboardPage
+        component: AdminDashboardPage,
+        meta: { hideNavBar: true }
     },
     {
         path: '/:pathMatch(.*)*',

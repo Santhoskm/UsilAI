@@ -1,14 +1,16 @@
 <template>
   <div id="app" class="light-mode">
-    <NavBar />
+    <NavBar v-if="!route.meta.hideNavBar" />
     <router-view />
   </div>
 </template>
 
 <script setup>
+import { useRoute } from 'vue-router'
 import NavBar from '@/components/NavBar.vue'
 import { useTheme } from '@/composables/useTheme'
 
+const route = useRoute()
 const { theme } = useTheme()
 </script>
 
