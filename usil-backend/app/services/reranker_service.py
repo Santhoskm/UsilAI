@@ -13,6 +13,10 @@ class RerankerService:
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         self.session = InferenceSession(f"{model_dir}/model_dynamic.onnx", sess_options=opts)
 
+        # Detect whether exported ONNX model supports dynamic batch_size > 1
+        out_shape = self.session.get_outputs()[0].shape if self.session.get_outputs() else []
+        self.supports_batch = not (len(out_shape) > 0 and out_shape[0] == 1)
+
     
     def score(self, tanglish: str, candidates: list[str], context: str = "") -> list[dict]:
         """Score each Tamil candidate for how well it matches the tanglish input."""
@@ -20,6 +24,14 @@ class RerankerService:
             return []
             
         input_text = f"{context} {tanglish}".strip()
+        if self.supports_batch and len(candidates) > 1:
+            scores = self.score_phrases_batch(input_text, candidates)
+            results = [
+                {"tamil": tamil, "score": score}
+                for tamil, score in zip(candidates, scores)
+            ]
+            return sorted(results, key=lambda x: x["score"], reverse=True)
+
         results = []
         for tamil in candidates:
             enc = self.tokenizer(
@@ -32,7 +44,8 @@ class RerankerService:
                 "attention_mask": enc["attention_mask"]
             })[0]
             # Softmax: probability that this candidate is CORRECT (label=1)
-            score = float(np.exp(logits[0][1]) / np.sum(np.exp(logits[0])))
+            exp_logits = np.exp(logits[0] - np.max(logits[0]))
+            score = float(exp_logits[1] / np.sum(exp_logits))
             results.append({"tamil": tamil, "score": score})
 
             
@@ -46,6 +59,13 @@ class RerankerService:
         """
         if not tamil_phrases:
             return []
+
+        # If loaded model was exported with fixed batch_size=1, avoid failing C++ MatMul pass
+        if not self.supports_batch and len(tamil_phrases) > 1:
+            return [
+                self.score(tanglish_phrase, [phrase])[0]["score"]
+                for phrase in tamil_phrases
+            ]
 
         # Tokenize all (tanglish, tamil_phrase) pairs in one call.
         # Short typing phrases are <= 32 tokens; max_length=32 runs 2x faster than 64.
