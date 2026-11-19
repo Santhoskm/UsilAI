@@ -9,4 +9,10 @@ __pycache__/
 .env.*
 *.env
 !*.env.example
+venv/
+usil-backend/venv/
+*.log
+.DS_Store
+*/.DS_Store
+
 

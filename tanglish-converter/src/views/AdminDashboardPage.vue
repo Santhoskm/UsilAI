@@ -146,6 +146,17 @@
             Overview & Analytics
           </button>
           <button
+            @click="activeTab = 'logins'; loadLoginAnalytics(); loadLoginHistory(1)"
+            :class="['tab-btn', { active: activeTab === 'logins' }]"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <polyline points="17 11 19 13 23 9"></polyline>
+            </svg>
+            User Logins & Activity
+          </button>
+          <button
             @click="activeTab = 'dictionary'"
             :class="['tab-btn', { active: activeTab === 'dictionary' }]"
           >
@@ -268,6 +279,21 @@
                 <span class="metric-label">User Saved Documents</span>
                 <span class="metric-value">{{ (analyticsData?.summary?.total_user_documents ?? 0).toLocaleString() }}</span>
                 <span class="metric-sub">{{ analyticsData?.summary?.total_document_users ?? 0 }} active user(s) in DB</span>
+              </div>
+            </div>
+
+            <div class="metric-card glass clickable-card" @click="activeTab = 'logins'; loadLoginAnalytics(); loadLoginHistory(1)">
+              <div class="metric-icon-wrap indigo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="8.5" cy="7" r="4"></circle>
+                  <polyline points="17 11 19 13 23 9"></polyline>
+                </svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-label">User Logins</span>
+                <span class="metric-value">{{ (loginAnalytics?.summary?.total_logins ?? 0).toLocaleString() }}</span>
+                <span class="metric-sub">{{ loginAnalytics?.summary?.logins_today ?? 0 }} today &bull; {{ loginAnalytics?.summary?.unique_users ?? 0 }} unique</span>
               </div>
             </div>
           </div>
@@ -765,6 +791,408 @@
             </div>
           </div>
         </section>
+
+        <!-- ─────────────────── TAB 5: USER LOGINS & ACTIVITY ANALYTICS ─────────────────── -->
+        <section v-if="activeTab === 'logins'" class="tab-panel">
+          <!-- Top Metric Cards -->
+          <div class="metrics-grid">
+            <div class="metric-card glass">
+              <div class="metric-icon-wrap blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                  <polyline points="10 17 15 12 10 7"></polyline>
+                  <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-label">Total Logins Recorded</span>
+                <span class="metric-value">{{ (loginAnalytics?.summary?.total_logins ?? 0).toLocaleString() }}</span>
+                <span class="metric-sub">Across all registered users</span>
+              </div>
+            </div>
+
+            <div class="metric-card glass">
+              <div class="metric-icon-wrap green">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-label">Logins Today</span>
+                <span class="metric-value">{{ (loginAnalytics?.summary?.logins_today ?? 0).toLocaleString() }}</span>
+                <span class="metric-sub">Today's active user logins</span>
+              </div>
+            </div>
+
+            <div class="metric-card glass">
+              <div class="metric-icon-wrap purple">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-label">Logins This Month</span>
+                <span class="metric-value">{{ (loginAnalytics?.summary?.logins_this_month ?? 0).toLocaleString() }}</span>
+                <span class="metric-sub">Current calendar month</span>
+              </div>
+            </div>
+
+            <div class="metric-card glass">
+              <div class="metric-icon-wrap orange">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20"></path>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-label">Logins This Year</span>
+                <span class="metric-value">{{ (loginAnalytics?.summary?.logins_this_year ?? 0).toLocaleString() }}</span>
+                <span class="metric-sub">Current calendar year</span>
+              </div>
+            </div>
+
+            <div class="metric-card glass">
+              <div class="metric-icon-wrap emerald">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-label">Unique Active Users</span>
+                <span class="metric-value">{{ (loginAnalytics?.summary?.unique_users ?? 0).toLocaleString() }}</span>
+                <span class="metric-sub">Distinct user IDs logged in</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Time-Series Analytics (Per Day, Month, Custom Date Range) -->
+          <div class="card glass mb-24">
+            <div class="card-header flex-between flex-wrap gap-12">
+              <div>
+                <h3>Login Activity Breakdown & Trends</h3>
+                <span class="card-caption">Aggregated login volume and unique user traffic over time (Daily / Monthly / From-To Range)</span>
+              </div>
+              <!-- Timeframe Switcher Tabs without icons, with From - To Date shortlisting -->
+              <div class="timeframe-toggle">
+                <button
+                  type="button"
+                  @click="setTimeframe('day')"
+                  :class="['btn-toggle', { active: loginTimeframe === 'day' }]"
+                >
+                  Per Day (30 Days)
+                </button>
+                <button
+                  type="button"
+                  @click="setTimeframe('month')"
+                  :class="['btn-toggle', { active: loginTimeframe === 'month' }]"
+                >
+                  Per Month (12 Months)
+                </button>
+                <button
+                  type="button"
+                  @click="setTimeframe('range')"
+                  :class="['btn-toggle', { active: loginTimeframe === 'range' }]"
+                >
+                  From - To Date
+                </button>
+              </div>
+            </div>
+
+            <!-- From - To Date Shortlisting Bar -->
+            <div v-if="loginTimeframe === 'range'" class="date-shortlist-bar">
+              <div class="date-inputs-wrap">
+                <div class="date-field">
+                  <label class="date-field-label">From Date</label>
+                  <input
+                    type="date"
+                    v-model="loginFromDate"
+                    class="form-input date-input"
+                  />
+                </div>
+                <div class="date-field">
+                  <label class="date-field-label">To Date</label>
+                  <input
+                    type="date"
+                    v-model="loginToDate"
+                    class="form-input date-input"
+                  />
+                </div>
+                <button
+                  type="button"
+                  @click="applyDateRangeFilter"
+                  class="btn-primary btn-sm shortlist-btn"
+                  :disabled="!loginFromDate || !loginToDate || isLoadingLoginAnalytics"
+                >
+                  <span v-if="isLoadingLoginAnalytics">Shortlisting...</span>
+                  <span v-else>Shortlist</span>
+                </button>
+                <button
+                  v-if="loginFromDate || loginToDate"
+                  type="button"
+                  @click="resetDateRangeFilter"
+                  class="btn-secondary btn-sm"
+                >
+                  Clear Filter
+                </button>
+              </div>
+              <div v-if="loginAnalytics?.range_summary?.total_logins !== undefined && loginFromDate && loginToDate" class="range-results-tag">
+                Shortlisted: <strong>{{ loginFromDate }}</strong> to <strong>{{ loginToDate }}</strong> — <strong>{{ loginAnalytics.range_summary.total_logins }}</strong> login(s) found ({{ loginAnalytics.range_summary.unique_users }} user(s))
+              </div>
+            </div>
+
+            <!-- Visual Bar Chart and Breakdown Table -->
+            <div class="timeframe-content">
+              <!-- Empty state if no data -->
+              <div v-if="getActiveTimeframeData().length === 0" class="empty-state">
+                <h4>No Login History Available</h4>
+                <p>Login events will automatically plot here as users log in to the application.</p>
+              </div>
+
+              <div v-else>
+                <!-- Visual Bar Chart -->
+                <div class="analytics-chart-container">
+                  <div class="chart-bars-horizontal">
+                    <div
+                      v-for="(item, idx) in getActiveTimeframeData()"
+                      :key="idx"
+                      class="chart-bar-row"
+                    >
+                      <span class="chart-row-label">{{ item.label || item.date || item.month || item.year }}</span>
+                      <div class="chart-bar-track">
+                        <div
+                          class="chart-bar-fill"
+                          :style="{ width: getBarWidthPercent(item.total_logins) + '%' }"
+                        >
+                          <span class="chart-bar-inner-text">{{ item.total_logins }}</span>
+                        </div>
+                      </div>
+                      <span class="chart-row-badge">
+                        {{ item.unique_users }} user(s)
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Structured Table -->
+                <div class="table-container mt-16">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Timeframe Period</th>
+                        <th class="text-right">Total Logins</th>
+                        <th class="text-right">Unique Users</th>
+                        <th class="text-right">Logins / User</th>
+                        <th>Activity Intensity</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(item, idx) in getActiveTimeframeData()" :key="idx">
+                        <td>
+                          <strong>{{ item.label || item.date || item.month || item.year }}</strong>
+                        </td>
+                        <td class="text-right font-mono font-bold text-accent">
+                          {{ item.total_logins }}
+                        </td>
+                        <td class="text-right font-mono text-muted">
+                          {{ item.unique_users }}
+                        </td>
+                        <td class="text-right font-mono">
+                          {{ (item.total_logins / Math.max(item.unique_users, 1)).toFixed(1) }}
+                        </td>
+                        <td>
+                          <div class="freq-bar-wrap">
+                            <div
+                              class="freq-bar"
+                              :style="{ width: getBarWidthPercent(item.total_logins) + '%' }"
+                            ></div>
+                            <span class="freq-percent">{{ getBarWidthPercent(item.total_logins) }}%</span>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Login Person Detailed Records Table -->
+          <div class="card glass">
+            <div class="card-header flex-between">
+              <div>
+                <h3>Login Persons & Session Logs</h3>
+                <span class="card-caption">Detailed log of users who logged in, exact login timestamp, auth provider, and network details</span>
+              </div>
+              <div class="header-tools">
+                <button @click="loadLoginHistory(loginsPage)" class="btn-secondary btn-sm" :disabled="isLoadingLogins">
+                  <svg :class="['icon-spin', { active: isLoadingLogins }]" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                  Refresh Logs
+                </button>
+                <a href="/sqladmin/userlogin/list" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+                  SQLAdmin Logs ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+              <div class="search-input-wrap flex-1">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  v-model="loginsSearch"
+                  @input="handleLoginSearchInput"
+                  type="text"
+                  placeholder="Search login person by name, email, user ID, or IP..."
+                  class="form-input search-input"
+                />
+                <button v-if="loginsSearch" @click="loginsSearch = ''; loadLoginHistory(1)" class="clear-btn">&times;</button>
+              </div>
+
+              <!-- Provider Filter -->
+              <div class="provider-filter-wrap">
+                <select v-model="loginsProvider" @change="handleProviderChange" class="form-input select-input">
+                  <option value="all">All Providers</option>
+                  <option value="google">Google</option>
+                  <option value="demo">Demo</option>
+                  <option value="email">Email / Password</option>
+                </select>
+              </div>
+
+              <div class="total-badge">
+                Total: <strong>{{ loginsTotal }}</strong> logins
+              </div>
+            </div>
+
+            <!-- Logins Table -->
+            <div class="table-container">
+              <div v-if="isLoadingLogins" class="table-loading">
+                <div class="spinner"></div>
+                <span>Loading login records from PostgreSQL...</span>
+              </div>
+
+              <div v-else-if="loginsList.length === 0" class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="8.5" cy="7" r="4"></circle>
+                  <line x1="18" y1="8" x2="23" y2="13"></line>
+                  <line x1="23" y1="8" x2="18" y2="13"></line>
+                </svg>
+                <h4>No Login Records Found</h4>
+                <p>No login events match the current filter or search criteria.</p>
+              </div>
+
+              <table v-else class="data-table">
+                <thead>
+                  <tr>
+                    <th>Login Person</th>
+                    <th>Email / User ID</th>
+                    <th>Auth Provider</th>
+                    <th>Exact Login Time</th>
+                    <th>IP & Client Info</th>
+                    <th class="text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="log in loginsList" :key="log.id">
+                    <td>
+                      <div class="user-profile-cell">
+                        <img
+                          v-if="log.picture"
+                          :src="log.picture"
+                          alt="Avatar"
+                          class="user-avatar-img"
+                          @error="(e) => e.target.style.display = 'none'"
+                        />
+                        <div v-else class="user-avatar-fallback">
+                          {{ (log.name || log.email || 'U').charAt(0).toUpperCase() }}
+                        </div>
+                        <div class="user-info-text">
+                          <span class="user-name-title">{{ log.name || 'Anonymous User' }}</span>
+                          <span class="user-sub-id">ID #{{ log.id }}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="user-id-badge" :title="log.email || log.user_id">
+                        {{ log.email || log.user_id }}
+                      </span>
+                    </td>
+                    <td>
+                      <span :class="['provider-badge', log.provider]">
+                        <span v-if="log.provider === 'google'">🌐 Google</span>
+                        <span v-else-if="log.provider === 'demo'">⚡ Demo</span>
+                        <span v-else>✉️ {{ log.provider }}</span>
+                      </span>
+                    </td>
+                    <td>
+                      <div class="time-cell">
+                        <span class="time-primary">{{ formatDateTime(log.login_at) }}</span>
+                        <span v-if="formatTimeAgo(log.login_at)" class="time-relative">
+                          {{ formatTimeAgo(log.login_at) }}
+                        </span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="client-info-cell">
+                        <span class="font-mono text-xs">{{ log.ip_address || '127.0.0.1' }}</span>
+                        <span class="text-muted text-xs truncate-ua" :title="log.user_agent">
+                          {{ log.user_agent ? (log.user_agent.slice(0, 35) + '...') : '-' }}
+                        </span>
+                      </div>
+                    </td>
+                    <td class="actions-cell text-center">
+                      <button @click="confirmDeleteLogin(log)" class="btn-action delete" title="Delete Login Record">
+                        🗑 Delete
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div v-if="loginsPages > 1" class="pagination-bar">
+              <span class="page-info">Page {{ loginsPage }} of {{ loginsPages }} ({{ loginsTotal }} total)</span>
+              <div class="page-controls">
+                <button
+                  @click="loadLoginHistory(loginsPage - 1)"
+                  :disabled="loginsPage <= 1"
+                  class="btn-page"
+                >
+                  ← Previous
+                </button>
+                <button
+                  v-for="p in Math.min(loginsPages, 5)"
+                  :key="p"
+                  @click="loadLoginHistory(p)"
+                  :class="['btn-page', { active: loginsPage === p }]"
+                >
+                  {{ p }}
+                </button>
+                <button
+                  @click="loadLoginHistory(loginsPage + 1)"
+                  :disabled="loginsPage >= loginsPages"
+                  class="btn-page"
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <!-- ─────────────────── ADD / EDIT WORD MODAL ─────────────────── -->
@@ -907,6 +1335,25 @@
           </div>
         </div>
       </div>
+
+      <!-- ─────────────────── DELETE LOGIN CONFIRM MODAL ─────────────────── -->
+      <div v-if="loginToDelete" class="modal-overlay" @click.self="loginToDelete = null">
+        <div class="modal-box glass confirm-box">
+          <div class="modal-header">
+            <h3>Confirm Delete Login Record</h3>
+            <button @click="loginToDelete = null" class="modal-close">&times;</button>
+          </div>
+          <p class="confirm-message">
+            Are you sure you want to delete the login log for user <strong class="code-pill">{{ loginToDelete.name || loginToDelete.email || loginToDelete.user_id }}</strong> recorded on <span class="time-primary">{{ formatDateTime(loginToDelete.login_at) }}</span>?
+          </p>
+          <div class="modal-actions">
+            <button type="button" @click="loginToDelete = null" class="btn-secondary">Cancel</button>
+            <button @click="executeDeleteLogin" :disabled="isDeletingLogin" class="btn-danger">
+              {{ isDeletingLogin ? 'Deleting...' : 'Delete Log' }}
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -929,7 +1376,10 @@ import {
   fetchAdminAnalytics,
   fetchSuggestions,
   fetchAdminDocuments,
-  deleteAdminDocumentById
+  deleteAdminDocumentById,
+  fetchAdminLoginAnalytics,
+  fetchAdminLogins,
+  deleteAdminLoginRecord
 } from '@/services/apiService'
 
 // Tab state
@@ -1120,6 +1570,197 @@ const executeDeleteDocument = async () => {
   }
 }
 
+// ── Admin Login Tracking & Analytics State ──────────────────────────────────
+const loginAnalytics = ref(null)
+const isLoadingLoginAnalytics = ref(false)
+const loginTimeframe = ref('day') // 'day' | 'month' | 'range'
+const loginFromDate = ref('')
+const loginToDate = ref('')
+
+const loginsList = ref([])
+const loginsTotal = ref(0)
+const loginsPage = ref(1)
+const loginsPages = ref(1)
+const loginsSearch = ref('')
+const loginsProvider = ref('all')
+const isLoadingLogins = ref(false)
+const loginToDelete = ref(null)
+const isDeletingLogin = ref(false)
+let loginSearchDebounce = null
+
+const setTimeframe = async (mode) => {
+  loginTimeframe.value = mode
+  if (mode === 'range') {
+    if (!loginFromDate.value || !loginToDate.value) {
+      const today = new Date()
+      const past = new Date()
+      past.setDate(today.getDate() - 30)
+      loginToDate.value = today.toISOString().slice(0, 10)
+      loginFromDate.value = past.toISOString().slice(0, 10)
+    }
+    await applyDateRangeFilter()
+  } else {
+    await loadLoginAnalytics()
+    await loadLoginHistory(1)
+  }
+}
+
+const applyDateRangeFilter = async () => {
+  if (!loginFromDate.value || !loginToDate.value) return
+  isLoadingLoginAnalytics.value = true
+  try {
+    const data = await fetchAdminLoginAnalytics({
+      fromDate: loginFromDate.value,
+      toDate: loginToDate.value
+    })
+    loginAnalytics.value = data
+    await loadLoginHistory(1)
+  } catch (err) {
+    showToast('Failed to shortlist by date: ' + err.message, 'error')
+  } finally {
+    isLoadingLoginAnalytics.value = false
+  }
+}
+
+const resetDateRangeFilter = async () => {
+  loginFromDate.value = ''
+  loginToDate.value = ''
+  loginTimeframe.value = 'day'
+  await loadLoginAnalytics()
+  await loadLoginHistory(1)
+}
+
+const loadLoginAnalytics = async () => {
+  isLoadingLoginAnalytics.value = true
+  try {
+    const fromVal = loginTimeframe.value === 'range' ? loginFromDate.value : ''
+    const toVal = loginTimeframe.value === 'range' ? loginToDate.value : ''
+    const data = await fetchAdminLoginAnalytics({ fromDate: fromVal, toDate: toVal })
+    loginAnalytics.value = data
+  } catch (err) {
+    if (err.message && err.message.includes('Unauthorized')) {
+      isAdminAuthenticated.value = false
+    } else {
+      showToast('Failed to load login analytics: ' + err.message, 'error')
+    }
+  } finally {
+    isLoadingLoginAnalytics.value = false
+  }
+}
+
+const loadLoginHistory = async (page = 1) => {
+  isLoadingLogins.value = true
+  loginsPage.value = page
+  try {
+    const fromVal = loginTimeframe.value === 'range' ? loginFromDate.value : ''
+    const toVal = loginTimeframe.value === 'range' ? loginToDate.value : ''
+    const data = await fetchAdminLogins({
+      search: loginsSearch.value.trim(),
+      provider: loginsProvider.value,
+      fromDate: fromVal,
+      toDate: toVal,
+      page: loginsPage.value,
+      limit: 20
+    })
+    loginsList.value = data.items || []
+    loginsTotal.value = data.total || 0
+    loginsPages.value = data.pages || 1
+  } catch (err) {
+    if (err.message && err.message.includes('Unauthorized')) {
+      isAdminAuthenticated.value = false
+    } else {
+      showToast('Failed to load login records: ' + err.message, 'error')
+    }
+  } finally {
+    isLoadingLogins.value = false
+  }
+}
+
+const handleLoginSearchInput = () => {
+  clearTimeout(loginSearchDebounce)
+  loginSearchDebounce = setTimeout(() => {
+    loadLoginHistory(1)
+  }, 300)
+}
+
+const handleProviderChange = () => {
+  loadLoginHistory(1)
+}
+
+const confirmDeleteLogin = (loginItem) => {
+  loginToDelete.value = loginItem
+}
+
+const executeDeleteLogin = async () => {
+  if (!loginToDelete.value) return
+  isDeletingLogin.value = true
+  try {
+    await deleteAdminLoginRecord(loginToDelete.value.id)
+    showToast(`Deleted login record #${loginToDelete.value.id} successfully.`)
+    loginToDelete.value = null
+    await loadLoginHistory(loginsPage.value)
+    await loadLoginAnalytics()
+  } catch (err) {
+    showToast('Failed to delete login record: ' + err.message, 'error')
+  } finally {
+    isDeletingLogin.value = false
+  }
+}
+
+const getActiveTimeframeData = () => {
+  if (!loginAnalytics.value) return []
+  if (loginTimeframe.value === 'day') {
+    return loginAnalytics.value.per_day || []
+  } else if (loginTimeframe.value === 'month') {
+    return loginAnalytics.value.per_month || []
+  } else if (loginTimeframe.value === 'range') {
+    return loginAnalytics.value.custom_range || []
+  }
+  return []
+}
+
+const getBarWidthPercent = (count) => {
+  const data = getActiveTimeframeData()
+  if (!data || data.length === 0) return 0
+  const max = Math.max(...data.map(d => d.total_logins || 0), 1)
+  return Math.min(100, Math.max(6, Math.round(((count || 0) / max) * 100)))
+}
+
+const formatDateTime = (isoString) => {
+  if (!isoString) return '-'
+  try {
+    const d = new Date(isoString)
+    return d.toLocaleString(undefined, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    })
+  } catch {
+    return isoString
+  }
+}
+
+const formatTimeAgo = (isoString) => {
+  if (!isoString) return ''
+  try {
+    const diffMs = Date.now() - new Date(isoString).getTime()
+    const diffSec = Math.floor(diffMs / 1000)
+    if (diffSec < 60) return 'Just now'
+    const diffMin = Math.floor(diffSec / 60)
+    if (diffMin < 60) return `${diffMin}m ago`
+    const diffHr = Math.floor(diffMin / 60)
+    if (diffHr < 24) return `${diffHr}h ago`
+    const diffDays = Math.floor(diffHr / 24)
+    if (diffDays < 30) return `${diffDays}d ago`
+    return ''
+  } catch {
+    return ''
+  }
+}
+
 // ── Data Loaders ────────────────────────────────────────────────────────────
 
 const initializeAdminData = async () => {
@@ -1127,7 +1768,9 @@ const initializeAdminData = async () => {
     loadStatus(),
     loadAnalytics(),
     loadWords(1),
-    loadAdminDocuments(1)
+    loadAdminDocuments(1),
+    loadLoginAnalytics(),
+    loadLoginHistory(1)
   ])
 }
 
@@ -2451,6 +3094,290 @@ onMounted(async () => {
   color: #334155;
   max-height: 200px;
   overflow-y: auto;
+}
+
+/* User Logins & Analytics Elements */
+.metric-icon-wrap.indigo { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+
+.timeframe-toggle {
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border, #e2e8f0);
+}
+
+.btn-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #94a3b8);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-toggle:hover {
+  color: var(--text-main, #ffffff);
+}
+
+.btn-toggle.active {
+  background: #6366f1;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+.timeframe-content {
+  padding-top: 14px;
+}
+
+/* Date Range Shortlisting Controls */
+.date-shortlist-bar {
+  margin: 14px 0 16px 0;
+  padding: 14px 18px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.date-inputs-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.date-field-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.date-input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--card-bg, #ffffff);
+  color: var(--text-main, #0f172a);
+  border: 1px solid var(--card-border, #cbd5e1);
+  min-width: 155px;
+  cursor: pointer;
+}
+
+.shortlist-btn {
+  padding: 8px 20px;
+  font-weight: 600;
+  height: 38px;
+}
+
+.range-results-tag {
+  font-size: 12.5px;
+  color: #818cf8;
+  font-weight: 500;
+  background: rgba(99, 102, 241, 0.12);
+  padding: 6px 14px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.gap-12 {
+  gap: 12px;
+}
+
+/* Analytics Chart Horizontal Bars */
+.analytics-chart-container {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chart-bars-horizontal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 140px;
+  align-items: center;
+  gap: 16px;
+}
+
+.chart-row-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main, #e2e8f0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-bar-track {
+  background: rgba(255, 255, 255, 0.06);
+  height: 24px;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.chart-bar-fill {
+  background: linear-gradient(90deg, #6366f1, #3b82f6);
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  min-width: 24px;
+  transition: width 0.4s ease;
+}
+
+.chart-bar-inner-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: monospace;
+}
+
+.chart-row-badge {
+  font-size: 12px;
+  color: var(--text-muted, #94a3b8);
+  text-align: right;
+  font-weight: 500;
+}
+
+/* User Profile & Avatars */
+.user-profile-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #6366f1;
+}
+
+.user-avatar-fallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-info-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main, #0f172a);
+}
+
+.user-sub-id {
+  font-size: 11px;
+  color: var(--text-muted, #64748b);
+  font-family: monospace;
+}
+
+/* Provider Badge */
+.provider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: capitalize;
+}
+
+.provider-badge.google {
+  background: rgba(66, 133, 244, 0.15);
+  color: #4285f4;
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.provider-badge.demo {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.provider-badge.email {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Time formatting */
+.time-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.time-primary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main, #0f172a);
+  font-family: monospace;
+}
+
+.time-relative {
+  font-size: 11px;
+  color: #6366f1;
+  font-weight: 500;
+}
+
+/* Client info */
+.client-info-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.truncate-ua {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.provider-filter-wrap {
+  min-width: 150px;
+}
+
+.select-input {
+  cursor: pointer;
+  background-color: var(--card-bg, #ffffff);
+  color: var(--text-main, #0f172a);
 }
 
 /* Responsive */

@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { recordUserLogin } from '../services/apiService'
 
 const STORAGE_KEY = 'usil_auth_user'
 
@@ -98,6 +99,16 @@ export function useAuth() {
 
             user.value = userData
             localStorage.setItem(STORAGE_KEY, JSON.stringify(userData))
+
+            // Record login event in PostgreSQL asynchronously
+            recordUserLogin({
+                userId: userData.id,
+                email: userData.email,
+                name: userData.name,
+                picture: userData.picture,
+                provider: 'google'
+            }).catch(e => console.warn('Record login error:', e))
+
             return { success: true, user: userData }
         } catch (err) {
             error.value = err.message || 'Google sign-in failed. Please try again.'
@@ -131,10 +142,20 @@ export function useAuth() {
                     sub: '',
                     name: foundUser.name,
                     role: foundUser.role,
+                    provider: 'demo',
                     loginTime: new Date().toISOString()
                 }
                 user.value = userData
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(userData))
+
+                // Record login event in PostgreSQL asynchronously
+                recordUserLogin({
+                    userId: userData.id,
+                    email: userData.email,
+                    name: userData.name,
+                    provider: 'demo'
+                }).catch(e => console.warn('Record login error:', e))
+
                 return { success: true, user: userData }
             } else {
                 error.value = 'Invalid email or password'
@@ -176,6 +197,16 @@ export function useAuth() {
             }
             user.value = userData
             localStorage.setItem(STORAGE_KEY, JSON.stringify(userData))
+
+            // Record login event in PostgreSQL asynchronously
+            recordUserLogin({
+                userId: userData.id,
+                email: userData.email,
+                name: userData.name,
+                picture: '',
+                provider: 'email'
+            }).catch(e => console.warn('Record login error:', e))
+
             return { success: true, user: userData }
         } catch (err) {
             error.value = err.message || 'Signup failed. Please try again.'

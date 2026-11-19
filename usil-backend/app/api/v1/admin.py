@@ -17,6 +17,7 @@ except ImportError:
 from app.database import get_db, engine
 from app.models.word import Word, UserWordFrequency
 from app.models.document import UserDocument
+from app.models.user_login import UserLogin
 from app.state import trie_cache
 from app.config import settings
 
@@ -613,3 +614,265 @@ async def delete_admin_document(
     if res.rowcount == 0:
         raise HTTPException(status_code=404, detail="Document not found")
     return {"success": True, "deleted_id": doc_id}
+
+
+# ── 6. User Login Tracking & Analytics (Protected) ───────────────────────────
+
+@router.get("/logins/analytics")
+async def get_login_analytics(
+    from_date: Optional[str] = Query(None, description="Start date filter YYYY-MM-DD"),
+    to_date: Optional[str] = Query(None, description="End date filter YYYY-MM-DD"),
+    db: AsyncSession = Depends(get_db),
+    admin_user: str = Depends(get_current_admin)
+):
+    """
+    Returns login activity analytics:
+    - Summary metrics: total logins, unique users, logins today, this month, this year
+    - Provider breakdown (Google, Demo, Email)
+    - Per-day login records (last 30 days)
+    - Per-month login records (last 12 months)
+    - Custom range login records (when from_date & to_date are provided)
+    """
+    try:
+        from sqlalchemy import and_
+        from datetime import datetime
+
+        # 1. High-level counts
+        total_res = await db.execute(select(func.count(UserLogin.id)))
+        total_logins = total_res.scalar_one_or_none() or 0
+
+        unique_res = await db.execute(select(func.count(func.distinct(UserLogin.user_id))))
+        unique_users = unique_res.scalar_one_or_none() or 0
+
+        today_res = await db.execute(
+            select(func.count(UserLogin.id)).where(
+                UserLogin.login_at >= func.date_trunc('day', func.now())
+            )
+        )
+        logins_today = today_res.scalar_one_or_none() or 0
+
+        month_res = await db.execute(
+            select(func.count(UserLogin.id)).where(
+                UserLogin.login_at >= func.date_trunc('month', func.now())
+            )
+        )
+        logins_this_month = month_res.scalar_one_or_none() or 0
+
+        year_res = await db.execute(
+            select(func.count(UserLogin.id)).where(
+                UserLogin.login_at >= func.date_trunc('year', func.now())
+            )
+        )
+        logins_this_year = year_res.scalar_one_or_none() or 0
+
+        # 2. Breakdown by provider
+        provider_res = await db.execute(
+            select(UserLogin.provider, func.count(UserLogin.id))
+            .group_by(UserLogin.provider)
+            .order_by(desc(func.count(UserLogin.id)))
+        )
+        provider_breakdown = [
+            {"provider": r[0] or "unknown", "count": r[1]}
+            for r in provider_res.fetchall()
+        ]
+
+        # 3. Per Day Analytics (last 30 days)
+        day_trunc = func.date_trunc('day', UserLogin.login_at).label('day')
+        day_stmt = (
+            select(
+                day_trunc,
+                func.count(UserLogin.id).label('total_logins'),
+                func.count(func.distinct(UserLogin.user_id)).label('unique_users')
+            )
+            .group_by(day_trunc)
+            .order_by(desc(day_trunc))
+            .limit(30)
+        )
+        day_res = await db.execute(day_stmt)
+        per_day = []
+        for r in day_res.fetchall():
+            dt = r[0]
+            date_str = dt.strftime("%Y-%m-%d") if hasattr(dt, 'strftime') else str(dt)[:10]
+            label_str = dt.strftime("%b %d, %Y") if hasattr(dt, 'strftime') else date_str
+            per_day.append({
+                "date": date_str,
+                "label": label_str,
+                "total_logins": r[1],
+                "unique_users": r[2]
+            })
+
+        # 4. Per Month Analytics (last 12 months)
+        month_trunc = func.date_trunc('month', UserLogin.login_at).label('month')
+        month_stmt = (
+            select(
+                month_trunc,
+                func.count(UserLogin.id).label('total_logins'),
+                func.count(func.distinct(UserLogin.user_id)).label('unique_users')
+            )
+            .group_by(month_trunc)
+            .order_by(desc(month_trunc))
+            .limit(12)
+        )
+        month_res_db = await db.execute(month_stmt)
+        per_month = []
+        for r in month_res_db.fetchall():
+            dt = r[0]
+            month_str = dt.strftime("%Y-%m") if hasattr(dt, 'strftime') else str(dt)[:7]
+            label_str = dt.strftime("%B %Y") if hasattr(dt, 'strftime') else month_str
+            per_month.append({
+                "month": month_str,
+                "label": label_str,
+                "total_logins": r[1],
+                "unique_users": r[2]
+            })
+
+        # 5. Custom Range Analytics (From - To Date Shortlisting)
+        custom_range = []
+        range_summary = {"total_logins": 0, "unique_users": 0}
+        if from_date and to_date and from_date.strip() and to_date.strip():
+            try:
+                f_dt = datetime.strptime(from_date.strip(), "%Y-%m-%d")
+                t_dt = datetime.strptime(to_date.strip(), "%Y-%m-%d").replace(hour=23, minute=59, second=59)
+
+                cr_trunc = func.date_trunc('day', UserLogin.login_at).label('day')
+                cr_stmt = (
+                    select(
+                        cr_trunc,
+                        func.count(UserLogin.id).label('total_logins'),
+                        func.count(func.distinct(UserLogin.user_id)).label('unique_users')
+                    )
+                    .where(and_(UserLogin.login_at >= f_dt, UserLogin.login_at <= t_dt))
+                    .group_by(cr_trunc)
+                    .order_by(desc(cr_trunc))
+                )
+                cr_res = await db.execute(cr_stmt)
+                for r in cr_res.fetchall():
+                    dt = r[0]
+                    date_str = dt.strftime("%Y-%m-%d") if hasattr(dt, 'strftime') else str(dt)[:10]
+                    label_str = dt.strftime("%b %d, %Y") if hasattr(dt, 'strftime') else date_str
+                    custom_range.append({
+                        "date": date_str,
+                        "label": label_str,
+                        "total_logins": r[1],
+                        "unique_users": r[2]
+                    })
+                    range_summary["total_logins"] += r[1]
+
+                # Distinct users in range
+                range_unique_res = await db.execute(
+                    select(func.count(func.distinct(UserLogin.user_id))).where(
+                        and_(UserLogin.login_at >= f_dt, UserLogin.login_at <= t_dt)
+                    )
+                )
+                range_summary["unique_users"] = range_unique_res.scalar_one_or_none() or 0
+            except Exception as ex:
+                print(f"[Admin] Custom date range parse warning: {ex}")
+
+        return {
+            "summary": {
+                "total_logins": total_logins,
+                "unique_users": unique_users,
+                "logins_today": logins_today,
+                "logins_this_month": logins_this_month,
+                "logins_this_year": logins_this_year,
+            },
+            "provider_breakdown": provider_breakdown,
+            "per_day": per_day,
+            "per_month": per_month,
+            "custom_range": custom_range,
+            "range_summary": range_summary
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to fetch login analytics: {str(e)}")
+
+
+@router.get("/logins")
+async def get_admin_logins(
+    search: Optional[str] = Query(None, description="Search by email, name, user_id, or IP"),
+    provider: Optional[str] = Query(None, description="Filter by provider: google, demo, email"),
+    from_date: Optional[str] = Query(None, description="Filter from date YYYY-MM-DD"),
+    to_date: Optional[str] = Query(None, description="Filter to date YYYY-MM-DD"),
+    page: int = Query(1, ge=1),
+    limit: int = Query(25, ge=1, le=100),
+    db: AsyncSession = Depends(get_db),
+    admin_user: str = Depends(get_current_admin)
+):
+    """Retrieve detailed log of login persons with filtering and pagination."""
+    query = select(UserLogin)
+    count_query = select(func.count(UserLogin.id))
+
+    filters = []
+    if search and search.strip():
+        s = f"%{search.strip()}%"
+        filters.append(
+            (UserLogin.user_id.ilike(s)) |
+            (UserLogin.email.ilike(s)) |
+            (UserLogin.name.ilike(s)) |
+            (UserLogin.ip_address.ilike(s))
+        )
+    if provider and provider.strip() and provider.strip().lower() != 'all':
+        filters.append(UserLogin.provider == provider.strip().lower())
+
+    if from_date and from_date.strip():
+        try:
+            from datetime import datetime
+            f_dt = datetime.strptime(from_date.strip(), "%Y-%m-%d")
+            filters.append(UserLogin.login_at >= f_dt)
+        except Exception:
+            pass
+    if to_date and to_date.strip():
+        try:
+            from datetime import datetime
+            t_dt = datetime.strptime(to_date.strip(), "%Y-%m-%d").replace(hour=23, minute=59, second=59)
+            filters.append(UserLogin.login_at <= t_dt)
+        except Exception:
+            pass
+
+    if filters:
+        from sqlalchemy import and_
+        query = query.where(and_(*filters))
+        count_query = count_query.where(and_(*filters))
+
+    total_res = await db.execute(count_query)
+    total = total_res.scalar_one_or_none() or 0
+
+    offset = (page - 1) * limit
+    stmt = query.order_by(desc(UserLogin.login_at)).offset(offset).limit(limit)
+    result = await db.execute(stmt)
+    records = result.scalars().all()
+
+    return {
+        "total": total,
+        "page": page,
+        "limit": limit,
+        "pages": (total + limit - 1) // limit if total > 0 else 1,
+        "items": [
+            {
+                "id": r.id,
+                "user_id": r.user_id,
+                "email": r.email,
+                "name": r.name or "User",
+                "picture": r.picture or "",
+                "provider": r.provider,
+                "ip_address": r.ip_address or "Unknown",
+                "user_agent": r.user_agent or "",
+                "login_at": r.login_at.isoformat() if r.login_at else None
+            }
+            for r in records
+        ]
+    }
+
+
+@router.delete("/logins/{login_id}")
+async def delete_admin_login(
+    login_id: int,
+    db: AsyncSession = Depends(get_db),
+    admin_user: str = Depends(get_current_admin)
+):
+    """Delete a login log record by ID (Admin cleanup)."""
+    stmt = delete(UserLogin).where(UserLogin.id == login_id)
+    res = await db.execute(stmt)
+    await db.commit()
+    if res.rowcount == 0:
+        raise HTTPException(status_code=404, detail="Login record not found")
+    return {"success": True, "deleted_id": login_id}

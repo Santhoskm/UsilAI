@@ -611,6 +611,106 @@ export async function deleteAdminDocumentById(docId) {
 }
 
 /**
+ * Record user login activity to PostgreSQL
+ */
+export async function recordUserLogin({ userId, email, name, picture, provider = 'google', userAgent } = {}) {
+    if (!userId && !email) return { success: false }
+    try {
+        const payload = {
+            user_id: userId || email,
+            email: email || userId,
+            name: name || '',
+            picture: picture || '',
+            provider: provider || 'google',
+            user_agent: userAgent || (typeof navigator !== 'undefined' ? navigator.userAgent : '')
+        }
+        const response = await fetch(`${API_BASE}/auth/record-login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        if (!response.ok) return { success: false }
+        return await response.json()
+    } catch (e) {
+        console.warn('[Auth API] Could not record user login:', e)
+        return { success: false, error: e.message }
+    }
+}
+
+/**
+ * Fetch login analytics from PostgreSQL (daily, monthly, custom from-to range breakdowns)
+ */
+export async function fetchAdminLoginAnalytics({ fromDate = '', toDate = '' } = {}) {
+    try {
+        const params = new URLSearchParams()
+        if (fromDate) params.set('from_date', fromDate)
+        if (toDate) params.set('to_date', toDate)
+        const qs = params.toString() ? `?${params.toString()}` : ''
+
+        const response = await fetch(`${API_BASE}/admin/logins/analytics${qs}`, {
+            headers: getAdminHeaders()
+        })
+        if (response.status === 401) {
+            adminLogout()
+            throw new Error('Unauthorized: Admin session expired')
+        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return await response.json()
+    } catch (err) {
+        console.error('[Admin API] Fetch login analytics failed:', err)
+        throw err
+    }
+}
+
+/**
+ * Fetch login persons / history with pagination and search
+ */
+export async function fetchAdminLogins({ search = '', provider = '', fromDate = '', toDate = '', page = 1, limit = 25 } = {}) {
+    try {
+        const params = new URLSearchParams()
+        if (search) params.set('search', search)
+        if (provider && provider !== 'all') params.set('provider', provider)
+        if (fromDate) params.set('from_date', fromDate)
+        if (toDate) params.set('to_date', toDate)
+        params.set('page', page)
+        params.set('limit', limit)
+
+        const response = await fetch(`${API_BASE}/admin/logins?${params.toString()}`, {
+            headers: getAdminHeaders()
+        })
+        if (response.status === 401) {
+            adminLogout()
+            throw new Error('Unauthorized: Admin session expired')
+        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return await response.json()
+    } catch (err) {
+        console.error('[Admin API] Fetch logins list failed:', err)
+        throw err
+    }
+}
+
+/**
+ * Delete a specific login record as admin
+ */
+export async function deleteAdminLoginRecord(loginId) {
+    try {
+        const response = await fetch(`${API_BASE}/admin/logins/${loginId}`, {
+            method: 'DELETE',
+            headers: getAdminHeaders()
+        })
+        if (!response.ok) {
+            const errData = await response.json().catch(() => ({}))
+            throw new Error(errData.detail || `HTTP ${response.status}`)
+        }
+        return await response.json()
+    } catch (err) {
+        console.error('[Admin API] Delete login record failed:', err)
+        throw err
+    }
+}
+
+/**
  * ── Backend AI Tools APIs (Secure Server-Side Claude Calls) ────────────────
  */
 

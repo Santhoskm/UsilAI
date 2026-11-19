@@ -12,8 +12,10 @@ from app.api.v1 import tools_service as tools
 from app.api.v1 import rerank
 from app.api.v1 import admin as admin_api
 from app.api.v1 import documents
+from app.api.v1 import auth
 from app.models.word import Word, UserWordFrequency
 from app.models.document import UserDocument
+from app.models.user_login import UserLogin
 
 load_dotenv()
 
@@ -81,6 +83,27 @@ class UserDocumentAdmin(ModelView, model=UserDocument):
     page_size = 50
 
 
+class UserLoginAdmin(ModelView, model=UserLogin):
+    name = "User Login Activity"
+    name_plural = "User Login Activities"
+    icon = "fa-solid fa-right-to-bracket"
+    column_list = [
+        UserLogin.id,
+        UserLogin.user_id,
+        UserLogin.name,
+        UserLogin.provider,
+        UserLogin.ip_address,
+        UserLogin.login_at,
+    ]
+    column_searchable_list = [UserLogin.user_id, UserLogin.email, UserLogin.name]
+    column_sortable_list = [UserLogin.id, UserLogin.login_at]
+    can_create = False
+    can_edit = False
+    can_delete = True
+    can_view_details = True
+    page_size = 50
+
+
 from sqladmin.authentication import AuthenticationBackend
 from starlette.requests import Request
 
@@ -118,6 +141,7 @@ admin_portal = Admin(
 admin_portal.add_model_view(WordAdmin)
 admin_portal.add_model_view(UserWordFrequencyAdmin)
 admin_portal.add_model_view(UserDocumentAdmin)
+admin_portal.add_model_view(UserLoginAdmin)
 
 # ── API Routers ───────────────────────────────────────────────────────────────
 # Support both /api/usil and /api/v1 paths for direct server deployment and proxy setups
@@ -131,6 +155,8 @@ app.include_router(admin_api.router, prefix="/api/usil")
 app.include_router(admin_api.router, prefix="/api/v1")
 app.include_router(documents.router, prefix="/api/usil")
 app.include_router(documents.router, prefix="/api/v1")
+app.include_router(auth.router, prefix="/api/usil")
+app.include_router(auth.router, prefix="/api/v1")
 
 
 @app.on_event("startup")
