@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Allow: /editor
+Allow: /docs
+Allow: /ocr
+Allow: /audio
+Allow: /subtitle
+
+# Disallow private and administrative endpoints
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /sqladmin/
+Disallow: /sqladmin/*
+
+# Crawl delay to prevent bot overload
+Crawl-delay: 1
+
+# Host and Sitemap
+Host: https://usilai.com
+Sitemap: https://usilai.com/sitemap.xml

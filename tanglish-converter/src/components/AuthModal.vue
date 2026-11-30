@@ -27,17 +27,6 @@
           <div ref="googleModalBtnRef" class="google-btn-container"></div>
         </div>
 
-        <div class="auth-divider-row">
-          <span>or test with demo</span>
-        </div>
-
-        <div class="demo-auth-wrapper">
-          <button @click="handleDemoLogin('demo@usil.ai', 'demo123')" class="btn-demo-login">
-            <span class="demo-icon">⚡</span>
-            <span>Sign in as Demo User (demo@usil.ai)</span>
-          </button>
-        </div>
-
         <div v-if="error" class="error-message">
           ⚠️ {{ error }}
         </div>

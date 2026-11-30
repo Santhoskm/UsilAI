@@ -1,0 +1,19 @@
+{
+  "name": "Usil AI — Tanglish to Tamil Converter & AI Suite",
+  "short_name": "Usil AI",
+  "description": "Fast AI-powered Tanglish to Tamil typing converter, Tamil OCR, and speech-to-text editor.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080d1a",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "categories": ["productivity", "utilities"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
