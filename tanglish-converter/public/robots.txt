@@ -1,10 +1,19 @@
 User-agent: *
 Allow: /
-Allow: /editor
-Allow: /docs
-Allow: /ocr
-Allow: /audio
-Allow: /subtitle
+Allow: /tanglish-to-tamil
+Allow: /tamil-ocr
+Allow: /tamil-pdf-to-text
+Allow: /tamil-audio-to-text
+Allow: /tamil-voice-typing
+Allow: /tamil-subtitle-generator
+Allow: /tamil-grammar-checker
+Allow: /tamil-documents
+Allow: /tamil-ai-tools
+Allow: /about
+Allow: /contact
+Allow: /privacy
+Allow: /terms
+Allow: /blog
 
 # Disallow private and administrative endpoints
 Disallow: /admin

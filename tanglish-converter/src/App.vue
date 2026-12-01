@@ -1,7 +1,42 @@
 <template>
   <div id="app" class="light-mode">
     <NavBar v-if="!route.meta.hideNavBar" />
-    <router-view />
+    <main class="app-main-content">
+      <router-view />
+    </main>
+    <footer v-if="!route.meta.hideNavBar" class="site-seo-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <router-link to="/" class="footer-logo-link">Usil AI</router-link>
+          <p class="footer-tagline">Write naturally. Create in Tamil.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Tamil Tools</h4>
+            <router-link to="/tanglish-to-tamil">Tanglish to Tamil</router-link>
+            <router-link to="/tamil-ocr">Tamil OCR</router-link>
+            <router-link to="/tamil-pdf-to-text">Tamil PDF to Text</router-link>
+            <router-link to="/tamil-audio-to-text">Tamil Audio to Text</router-link>
+            <router-link to="/tamil-voice-typing">Tamil Voice Typing</router-link>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Productivity</h4>
+            <router-link to="/tamil-subtitle-generator">Tamil Subtitle Generator</router-link>
+            <router-link to="/tamil-grammar-checker">Tamil Grammar Checker</router-link>
+            <router-link to="/tamil-documents">Tamil Documents</router-link>
+            <router-link to="/tamil-ai-tools">All Tamil AI Tools</router-link>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Company</h4>
+            <router-link to="/about">About</router-link>
+            <router-link to="/blog">Blog</router-link>
+            <router-link to="/contact">Contact</router-link>
+            <router-link to="/privacy">Privacy</router-link>
+            <router-link to="/terms">Terms</router-link>
+          </div>
+        </div>
+      </div>
+    </footer>
   </div>
 </template>
 
@@ -117,5 +152,74 @@ body {
   .container {
     padding: 0 16px;
   }
+}
+
+.app-main-content {
+  flex: 1;
+}
+
+.site-seo-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--nav-border, #e2e8f0);
+  padding: 36px 24px;
+  margin-top: 40px;
+}
+
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.footer-brand {
+  max-width: 260px;
+}
+
+.footer-logo-link {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  text-decoration: none;
+}
+
+.footer-tagline {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--text-sub, #475569);
+}
+
+.footer-links-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-main, #0f172a);
+  margin-bottom: 4px;
+}
+
+.footer-col a {
+  font-size: 13.5px;
+  color: var(--text-sub, #475569);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-col a:hover {
+  color: var(--accent-indigo, #4f46e5);
 }
 </style>

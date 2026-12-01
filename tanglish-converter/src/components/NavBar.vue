@@ -20,10 +20,10 @@
 
       <!-- Center Navigation Links (Only shown when logged in) -->
       <div v-if="isAuthenticated" class="nav-links">
-        <router-link to="/editor" class="nav-link" active-class="active">Editor</router-link>
-        <router-link to="/ocr" class="nav-link" active-class="active">OCR</router-link>
-        <router-link to="/audio" class="nav-link" active-class="active">Audio</router-link>
-        <router-link to="/subtitle" class="nav-link" active-class="active">Subtitles</router-link>
+        <router-link to="/tamil-documents" class="nav-link" active-class="active">Editor</router-link>
+        <router-link to="/tamil-ocr" class="nav-link" active-class="active">OCR</router-link>
+        <router-link to="/tamil-audio-to-text" class="nav-link" active-class="active">Audio</router-link>
+        <router-link to="/tamil-subtitle-generator" class="nav-link" active-class="active">Subtitles</router-link>
       </div>
 
       <!-- Right Section -->
@@ -67,7 +67,7 @@
               <div class="user-email">{{ user?.email }}</div>
             </div>
             <div class="dropdown-divider"></div>
-            <router-link to="/editor" class="dropdown-item" @click="showUserMenu = false">
+            <router-link to="/tamil-documents" class="dropdown-item" @click="showUserMenu = false">
               <span class="dropdown-icon">📄</span>
               <span>Tamil Documents</span>
             </router-link>

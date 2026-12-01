@@ -11,28 +11,26 @@
           </h1>
 
           <p class="hero-description">
-            Convert Tanglish, extract text, transcribe audio, and create Tamil content with AI.
+            Free Tanglish to Tamil typing, Tamil OCR, voice typing, audio to text and subtitles – all in one place.
           </p>
 
           <!-- Feature Pills Bar -->
           <div class="hero-features-bar">
-            <button 
-              type="button" 
+            <router-link 
+              to="/tanglish-to-tamil" 
               class="feature-chip active-chip" 
-              @click="scrollToEditor"
-              title="Tanglish to Tamil Editor"
+              title="Tanglish to Tamil Converter"
             >
               <span class="chip-brand-badge" title="Tanglish to Tamil">
                 <span class="badge-ta">அ</span>
                 <span class="badge-en">A</span>
               </span>
               <span class="chip-label">Tanglish to Tamil</span>
-            </button>
+            </router-link>
 
-            <button 
-              type="button" 
+            <router-link 
+              to="/tamil-documents" 
               class="feature-chip" 
-              @click="handleToolNavigate('/editor')"
               title="Tamil Documents & Notes"
             >
               <span class="chip-icon-box docs-icon-box">
@@ -44,13 +42,12 @@
                 </svg>
               </span>
               <span class="chip-label">Tamil Documents</span>
-            </button>
+            </router-link>
 
-            <button 
-              type="button" 
+            <router-link 
+              to="/tamil-ocr" 
               class="feature-chip" 
-              @click="handleToolNavigate('/ocr')"
-              title="OCR Text Extraction"
+              title="Tamil OCR Text Extraction"
             >
               <span class="chip-icon-box ocr-icon-box">
                 <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -59,13 +56,12 @@
                 </svg>
               </span>
               <span class="chip-label">OCR</span>
-            </button>
+            </router-link>
 
-            <button 
-              type="button" 
+            <router-link 
+              to="/tamil-audio-to-text" 
               class="feature-chip" 
-              @click="handleToolNavigate('/audio')"
-              title="Audio Transcription"
+              title="Tamil Audio Transcription"
             >
               <span class="chip-icon-box audio-icon-box">
                 <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -75,12 +71,11 @@
                 </svg>
               </span>
               <span class="chip-label">Audio Transcription</span>
-            </button>
+            </router-link>
 
-            <button 
-              type="button" 
+            <router-link 
+              to="/tamil-subtitle-generator" 
               class="feature-chip" 
-              @click="handleToolNavigate('/subtitle')"
               title="Tamil Subtitles"
             >
               <span class="chip-icon-box sub-icon-box">
@@ -92,7 +87,7 @@
                 </svg>
               </span>
               <span class="chip-label">Subtitles</span>
-            </button>
+            </router-link>
           </div>
         </div>
 
@@ -171,10 +166,10 @@
 
             <!-- AI Tool Cards -->
             <div class="tools-stack">
-              <!-- Tool 1: Tamil Documents & Cloud Workspace (Matching user request Image 3) -->
-              <div 
+              <!-- Tool 1: Tamil Documents & Cloud Workspace -->
+              <router-link 
+                to="/tamil-documents"
                 class="tool-feature-item docs-theme"
-                @click="handleToolNavigate('/editor')"
               >
                 <div class="tool-icon-box">
                   <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -190,12 +185,12 @@
                   <p class="tool-desc">Save up to 5 persistent multi-file documents in PostgreSQL.</p>
                 </div>
                 <div class="tool-arrow">›</div>
-              </div>
+              </router-link>
 
               <!-- Tool 2: OCR Text Extraction -->
-              <div 
+              <router-link 
+                to="/tamil-ocr"
                 class="tool-feature-item ocr-theme"
-                @click="handleToolNavigate('/ocr')"
               >
                 <div class="tool-icon-box">
                   <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -208,12 +203,12 @@
                   <p class="tool-desc">Extract text from images and scanned documents.</p>
                 </div>
                 <div class="tool-arrow">›</div>
-              </div>
+              </router-link>
 
               <!-- Tool 3: Audio Transcription -->
-              <div 
+              <router-link 
+                to="/tamil-audio-to-text"
                 class="tool-feature-item audio-theme"
-                @click="handleToolNavigate('/audio')"
               >
                 <div class="tool-icon-box">
                   <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -227,12 +222,12 @@
                   <p class="tool-desc">Convert speech to text in Tamil or English.</p>
                 </div>
                 <div class="tool-arrow">›</div>
-              </div>
+              </router-link>
 
-              <!-- Tool: Tamil Subtitles -->
-              <div 
+              <!-- Tool 4: Tamil Subtitles -->
+              <router-link 
+                to="/tamil-subtitle-generator"
                 class="tool-feature-item subtitles-theme"
-                @click="handleToolNavigate('/subtitle')"
               >
                 <div class="tool-icon-box">
                   <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -244,10 +239,34 @@
                 </div>
                 <div class="tool-content">
                   <h4 class="tool-name">Tamil subtitles</h4>
-                  <p class="tool-desc">Create, sync, and export SRT & VTT subtitles for videos.</p>
+                  <p class="tool-desc">Create, sync, and export SRT &amp; VTT subtitles for videos.</p>
                 </div>
                 <div class="tool-arrow">›</div>
-              </div>
+              </router-link>
+
+              <!-- Tool 5: Tamil Grammar Checker -->
+              <router-link 
+                to="/tamil-grammar-checker"
+                class="tool-feature-item docs-theme"
+              >
+                <div class="tool-icon-box">
+                  <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                </div>
+                <div class="tool-content">
+                  <h4 class="tool-name">Tamil grammar checker</h4>
+                  <p class="tool-desc">Fix Tamil spelling, sandhi, and grammar with AI.</p>
+                </div>
+                <div class="tool-arrow">›</div>
+              </router-link>
+            </div>
+
+            <div class="all-tools-footer-link">
+              <router-link to="/tamil-ai-tools" class="view-all-tools-link">
+                View all Tamil AI tools (PDF to Text, Voice Typing &amp; more) →
+              </router-link>
             </div>
           </div>
         </div>
@@ -860,6 +879,27 @@ const scrollToEditor = () => {
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid transparent;
   user-select: none;
+  text-decoration: none;
+  color: inherit;
+}
+
+.all-tools-footer-link {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border, #e2e8f0);
+  text-align: center;
+}
+
+.view-all-tools-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+.view-all-tools-link:hover {
+  text-decoration: underline;
 }
 
 .tool-feature-item:hover {
