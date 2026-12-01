@@ -276,7 +276,7 @@
     <!-- Google Sign-In Modal -->
     <AuthModal 
       :isOpen="showAuthModal" 
-      @close="showAuthModal = false"
+      @close="closeAuthModal"
       @success="onAuthSuccess"
     />
   </div>
@@ -309,9 +309,17 @@ onMounted(() => {
   checkLoginQuery()
 })
 
-watch(() => route.query.login, () => {
+watch(() => [route.query.login, route.query.redirect], () => {
   checkLoginQuery()
 })
+
+const closeAuthModal = () => {
+  showAuthModal.value = false
+  pendingRoute.value = null
+  if (route.query.login) {
+    router.replace({ path: '/' })
+  }
+}
 
 const handleToolNavigate = (path) => {
   if (isAuthenticated.value) {

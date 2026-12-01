@@ -18,12 +18,20 @@
         <span class="logo-text">Usil AI</span>
       </router-link>
 
-      <!-- Center Navigation Links (Only shown when logged in) -->
-      <div v-if="isAuthenticated" class="nav-links">
-        <router-link to="/tamil-documents" class="nav-link" active-class="active">Editor</router-link>
-        <router-link to="/tamil-ocr" class="nav-link" active-class="active">OCR</router-link>
-        <router-link to="/tamil-audio-to-text" class="nav-link" active-class="active">Audio</router-link>
-        <router-link to="/tamil-subtitle-generator" class="nav-link" active-class="active">Subtitles</router-link>
+      <!-- Center Navigation Links -->
+      <div class="nav-links">
+        <template v-if="isAuthenticated">
+          <router-link to="/tamil-documents" class="nav-link" active-class="active">Editor</router-link>
+          <router-link to="/tamil-ocr" class="nav-link" active-class="active">OCR</router-link>
+          <router-link to="/tamil-audio-to-text" class="nav-link" active-class="active">Audio</router-link>
+          <router-link to="/tamil-subtitle-generator" class="nav-link" active-class="active">Subtitles</router-link>
+          <span class="nav-links-divider" aria-hidden="true"></span>
+        </template>
+        <router-link to="/about" class="nav-link" active-class="active">About</router-link>
+        <router-link to="/blog" class="nav-link" active-class="active">Blog</router-link>
+        <router-link to="/contact" class="nav-link" active-class="active">Contact</router-link>
+        <router-link to="/privacy" class="nav-link" active-class="active">Privacy</router-link>
+        <router-link to="/terms" class="nav-link" active-class="active">Terms</router-link>
       </div>
 
       <!-- Right Section -->
@@ -279,16 +287,23 @@ onBeforeUnmount(() => {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 18px;
+}
+
+.nav-links-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--nav-border, #e2e8f0);
 }
 
 .nav-link {
   position: relative;
   text-decoration: none;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-sub);
   padding: 6px 4px;
+  white-space: nowrap;
   transition: color 0.2s ease;
   display: inline-flex;
   flex-direction: column;
@@ -297,7 +312,18 @@ onBeforeUnmount(() => {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--text-main);
+  color: var(--accent-indigo, #4f46e5);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  border-radius: 4px;
 }
 
 .active-indicator {

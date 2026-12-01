@@ -7,9 +7,27 @@
     <footer v-if="!route.meta.hideNavBar" class="site-seo-footer">
       <div class="footer-inner">
         <div class="footer-brand">
-          <router-link to="/" class="footer-logo-link">Usil AI</router-link>
+          <router-link to="/" class="footer-logo-link">
+            <span class="footer-logo-mark">
+              <svg viewBox="0 0 32 32" fill="none" class="footer-logo-svg">
+                <rect width="32" height="32" rx="10" fill="url(#footer-logo-grad)"/>
+                <path d="M10 9V17C10 20.3137 12.6863 23 16 23C19.3137 23 22 20.3137 22 17V9" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="footer-logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6366F1"/>
+                    <stop offset="1" stop-color="#A855F7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="footer-logo-text">Usil AI</span>
+          </router-link>
           <p class="footer-tagline">Write naturally. Create in Tamil.</p>
+          <p class="footer-subtext">
+            AI-powered Tanglish typing, Tamil OCR, speech-to-text, subtitles, and cloud Tamil documents.
+          </p>
         </div>
+
         <div class="footer-links-group">
           <div class="footer-col">
             <h4 class="footer-col-title">Tamil Tools</h4>
@@ -35,6 +53,11 @@
             <router-link to="/terms">Terms</router-link>
           </div>
         </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>© {{ new Date().getFullYear() }} Usil AI. All rights reserved.</span>
+        <span class="footer-pill-note">Built for Tamil Writers &amp; Creators</span>
       </div>
     </footer>
   </div>
@@ -159,67 +182,133 @@ body {
 }
 
 .site-seo-footer {
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   border-top: 1px solid var(--nav-border, #e2e8f0);
-  padding: 36px 24px;
-  margin-top: 40px;
+  padding: 48px 24px 28px;
+  margin-top: 56px;
 }
 
 .footer-inner {
   max-width: 1320px;
   margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 32px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) 2fr;
+  gap: 48px;
+  align-items: start;
 }
 
 .footer-brand {
-  max-width: 260px;
+  max-width: 320px;
 }
 
 .footer-logo-link {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--text-main, #0f172a);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
 }
 
+.footer-logo-svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  border-radius: 9px;
+}
+
+.footer-logo-text {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #0f172a 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .footer-tagline {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main, #0f172a);
+}
+
+.footer-subtext {
   margin-top: 6px;
-  font-size: 13.5px;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--text-sub, #475569);
 }
 
 .footer-links-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(140px, 1fr));
+  gap: 32px;
 }
 
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .footer-col-title {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   color: var(--text-main, #0f172a);
   margin-bottom: 4px;
 }
 
 .footer-col a {
   font-size: 13.5px;
+  font-weight: 500;
   color: var(--text-sub, #475569);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, transform 0.15s ease;
+  width: fit-content;
 }
 
 .footer-col a:hover {
   color: var(--accent-indigo, #4f46e5);
+  transform: translateX(2px);
+}
+
+.footer-bottom-bar {
+  max-width: 1320px;
+  margin: 36px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--nav-border, #e2e8f0);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted, #64748b);
+}
+
+.footer-pill-note {
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #e0e7ff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-links-group {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
 }
 </style>
