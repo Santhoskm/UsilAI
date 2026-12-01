@@ -138,19 +138,14 @@ watch(() => props.isOpen, (newVal) => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2000;
-  animation: fadeIn 0.2s ease;
   padding: 20px;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 .auth-modal {
@@ -164,19 +159,7 @@ watch(() => props.isOpen, (newVal) => {
   padding: 36px 32px 30px;
   position: relative;
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
-  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   text-align: center;
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }
 
 .close-btn {
@@ -245,6 +228,7 @@ watch(() => props.isOpen, (newVal) => {
   justify-content: center;
   align-items: center;
   margin: 0 auto 20px;
+  height: 44px;
   min-height: 44px;
 }
 
@@ -253,6 +237,7 @@ watch(() => props.isOpen, (newVal) => {
   justify-content: center;
   align-items: center;
   width: 100%;
+  height: 44px;
   min-height: 44px;
 }
 

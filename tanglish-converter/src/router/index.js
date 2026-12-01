@@ -206,6 +206,9 @@ const router = createRouter({
     history: createWebHistory(),
     routes,
     scrollBehavior(to, from, savedPosition) {
+        if (to.query?.login === 'true') {
+            return false
+        }
         if (savedPosition) {
             return savedPosition
         } else if (to.hash) {
