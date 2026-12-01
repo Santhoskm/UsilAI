@@ -8,8 +8,13 @@
 
       <div class="tool-header-content">
         <div class="tool-badge-pill sub-badge">
-          <span class="badge-icon">🎬</span>
-          <span>SRT & VTT Subtitles</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <line x1="6" y1="15" x2="10" y2="15"/>
+            <line x1="14" y1="15" x2="18" y2="15"/>
+            <line x1="6" y1="11" x2="18" y2="11"/>
+          </svg>
+          <span>SRT &amp; VTT Subtitles</span>
         </div>
         <h1 class="tool-page-title">
           <span class="title-primary">Tamil Subtitle</span>

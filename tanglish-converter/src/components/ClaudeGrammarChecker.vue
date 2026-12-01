@@ -98,14 +98,14 @@
           <span>📝 Corrected Version</span>
           <div class="action-buttons">
             <button @click="copyText(correctionResult.correctedTanglish)" class="copy-btn">
-              📋 Copy Tanglish
+              Copy Tanglish
             </button>
             <button 
               v-if="correctionResult.correctedTamil" 
               @click="copyText(correctionResult.correctedTamil)" 
               class="copy-btn"
             >
-              📋 Copy Tamil
+              Copy Tamil
             </button>
             <button @click="applyCorrection" class="apply-btn">
                Apply to Editor

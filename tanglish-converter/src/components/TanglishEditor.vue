@@ -1002,7 +1002,13 @@
               @click="toggleVoiceTyping"
               :title="isVoiceActive ? 'Stop Voice Typing' : 'Start Voice Typing'"
             >
-              <span class="btn-icon">🎙️</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+              </span>
               <span>{{ isVoiceActive ? 'Listening...' : 'Voice Typing' }}</span>
             </button>
 
@@ -1013,7 +1019,15 @@
               @click="copyEditorContent"
               title="Copy Tamil text to clipboard"
             >
-              <span class="btn-icon">{{ copiedSuccess ? '✓' : '📋' }}</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg v-if="copiedSuccess" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <svg v-else width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </span>
               <span>{{ copiedSuccess ? 'Copied!' : 'Copy' }}</span>
             </button>
           </div>
@@ -1190,8 +1204,8 @@
             <pre v-else class="qa-content-text">{{ quickActionModalContent }}</pre>
           </div>
           <div class="qa-modal-footer">
-            <button class="qa-btn-copy" @click="copyQuickActionResult">📋 Copy</button>
-            <button class="qa-btn-insert" @click="insertQuickActionResult">➕ Insert into Editor</button>
+            <button class="qa-btn-copy" @click="copyQuickActionResult">Copy</button>
+            <button class="qa-btn-insert" @click="insertQuickActionResult">Insert into Editor</button>
             <button class="qa-btn-done" @click="showQuickActionModal = false">Close</button>
           </div>
         </div>

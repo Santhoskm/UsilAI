@@ -3,7 +3,12 @@
     <!-- Header -->
     <div class="ocr-card-header">
       <div class="header-left">
-        <div class="header-icon">📷</div>
+        <div class="header-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/>
+            <rect x="8" y="8" width="8" height="8" rx="2"/>
+          </svg>
+        </div>
         <div>
           <h3>Tamil OCR Text Extraction</h3>
           <p class="subtitle">Extract Tamil & English text from photos, documents, and book pages</p>
@@ -97,7 +102,7 @@
 
       <div class="action-row">
         <button @click="processSelectedFiles" class="btn-run-ocr" :disabled="isProcessing">
-          ✨ Extract Tamil Text ({{ selectedFiles.length }})
+          Extract Tamil Text ({{ selectedFiles.length }})
         </button>
       </div>
     </div>
@@ -113,11 +118,11 @@
 
         <div class="result-actions">
           <button @click="copyExtractedText" class="btn-action-tool" :class="{ copied: isCopied }">
-            <span v-if="!isCopied">📋 Copy Text</span>
-            <span v-else>✓ Copied!</span>
+            <span v-if="!isCopied">Copy Text</span>
+            <span v-else>Copied</span>
           </button>
           <button @click="insertToEditor" class="btn-action-primary">
-            🚀 Open in Tanglish Editor →
+            Open in Tanglish Editor →
           </button>
           <button @click="clearExtracted" class="btn-action-ghost" title="Extract Another Image">
             ✕ Clear

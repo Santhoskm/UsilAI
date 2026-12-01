@@ -2,7 +2,13 @@
   <div class="audio-to-text-container">
     <!-- Header -->
     <div class="audio-header">
-      <div class="header-icon-badge">🎙️</div>
+      <div class="header-icon-badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </div>
       <div class="header-titles">
         <h3>Tamil Audio to Text (தமிழ் குரல்வழி உரை)</h3>
         <p class="audio-description">
@@ -22,7 +28,13 @@
         :class="{ active: activeMode === 'mic' }"
         @click="switchMode('mic')"
       >
-        <span class="tab-icon">🎤</span>
+        <span class="tab-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </span>
         <span>Live Microphone</span>
       </button>
       <button 
@@ -30,7 +42,13 @@
         :class="{ active: activeMode === 'file' }"
         @click="switchMode('file')"
       >
-        <span class="tab-icon">📁</span>
+        <span class="tab-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </span>
         <span>Audio File Upload</span>
       </button>
     </div>
@@ -45,8 +63,12 @@
             <div class="record-avatar-wrapper">
               <div class="record-pulse-layer" v-if="isRecording"></div>
               <div class="record-avatar" :class="{ recording: isRecording }">
-                <span v-if="!isRecording">🎙️</span>
-                <span v-else>🔴</span>
+                <svg v-if="!isRecording" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+                <span v-else class="rec-dot"></span>
               </div>
             </div>
 
@@ -78,14 +100,14 @@
                 :disabled="isProcessing"
                 class="primary-btn record-start-btn"
               >
-                <span>🎙️ Start Tamil Recording</span>
+                <span>Start Tamil Recording</span>
               </button>
               <template v-else>
                 <button 
                   @click="stopRecording" 
                   class="danger-btn record-stop-btn"
                 >
-                  <span>⏹️ Stop Recording</span>
+                  <span>Stop Recording</span>
                 </button>
                 <button 
                   @click="togglePauseRecording" 
@@ -276,14 +298,14 @@
                   class="icon-btn" 
                   title="Copy Tamil"
                 >
-                  📋 Copy
+                  Copy
                 </button>
                 <button 
                   @click="insertToEditor(tamilTranscript)" 
                   class="primary-icon-btn" 
                   title="Open in Tanglish Editor"
                 >
-                  ✨ Open in Editor
+                  Open in Editor
                 </button>
               </div>
             </div>
@@ -320,14 +342,14 @@
                   class="icon-btn" 
                   title="Copy English"
                 >
-                  📋 Copy
+                  Copy
                 </button>
                 <button 
                   @click="insertToEditor(englishTranslation)" 
                   class="primary-icon-btn" 
                   title="Open in Tanglish Editor"
                 >
-                  ✨ Open in Editor
+                  Open in Editor
                 </button>
               </div>
             </div>
@@ -349,7 +371,13 @@
 
           <!-- Empty State -->
           <div v-if="!tamilTranscript && !isRecording && !isProcessing" class="empty-state-card">
-            <div class="empty-icon-art">🎙️</div>
+            <div class="empty-icon-art" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+            </div>
             <h4>Ready to convert your voice to text</h4>
             <p>
               Click <strong>"Start Tamil Recording"</strong> on the left, or upload an audio file to convert spoken Tamil to text.

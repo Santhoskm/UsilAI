@@ -8,7 +8,10 @@
 
       <div class="tool-header-content">
         <div class="tool-badge-pill ocr-badge">
-          <span class="badge-icon">📷</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/>
+            <rect x="8" y="8" width="8" height="8" rx="2"/>
+          </svg>
           <span>AI Vision OCR</span>
         </div>
         <h1 class="tool-page-title">
