@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div v-if="isOpen" class="auth-modal-overlay" @click.self="closeModal">
+    <div v-show="isOpen" class="auth-modal-overlay" @click.self="closeModal">
       <div class="auth-modal">
         <button class="close-btn" @click="closeModal" aria-label="Close">×</button>
 
@@ -24,6 +24,7 @@
 
         <!-- Google Sign In Button Container -->
         <div class="google-auth-wrapper">
+          <div v-if="!isGoogleBtnReady" class="google-btn-skeleton" aria-hidden="true"></div>
           <div ref="googleModalBtnRef" class="google-btn-container"></div>
         </div>
 
@@ -65,7 +66,7 @@
 </template>
 
 <script setup>
-import { ref, watch, nextTick } from 'vue'
+import { ref, watch, nextTick, onMounted } from 'vue'
 import { useAuth } from '@/composables/useAuth'
 import { useGoogleAuth } from '@/composables/useGoogleAuth'
 
@@ -94,38 +95,41 @@ const { login, error } = useAuth()
 const { initAndRender } = useGoogleAuth()
 
 const googleModalBtnRef = ref(null)
+const hasRenderedGoogleBtn = ref(false)
+const isGoogleBtnReady = ref(false)
 
 const handleGoogleSuccess = (user) => {
   emit('success', user)
   emit('close')
 }
 
-const handleDemoLogin = async (email, password) => {
-  const res = await login(email, password)
-  if (res.success) {
-    emit('success', res.user)
-    emit('close')
-  }
-}
-
 const renderGoogleButton = async () => {
+  if (hasRenderedGoogleBtn.value) return
   await nextTick()
   if (googleModalBtnRef.value) {
-    initAndRender(googleModalBtnRef.value, handleGoogleSuccess, {
+    const ok = await initAndRender(googleModalBtnRef.value, handleGoogleSuccess, {
       width: 320,
       theme: 'outline',
       shape: 'pill',
       text: 'continue_with'
     })
+    if (ok) {
+      hasRenderedGoogleBtn.value = true
+      isGoogleBtnReady.value = true
+    }
   }
 }
+
+onMounted(() => {
+  renderGoogleButton()
+})
 
 const closeModal = () => {
   emit('close')
 }
 
 watch(() => props.isOpen, (newVal) => {
-  if (newVal) {
+  if (newVal && !hasRenderedGoogleBtn.value) {
     renderGoogleButton()
   }
 })
@@ -224,6 +228,7 @@ watch(() => props.isOpen, (newVal) => {
 }
 
 .google-auth-wrapper {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -232,7 +237,19 @@ watch(() => props.isOpen, (newVal) => {
   min-height: 44px;
 }
 
+.google-btn-skeleton {
+  position: absolute;
+  width: 320px;
+  height: 40px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  pointer-events: none;
+}
+
 .google-btn-container {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   align-items: center;
