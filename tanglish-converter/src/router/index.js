@@ -267,8 +267,8 @@ router.afterEach((to) => {
     }
     robotsTag.setAttribute('content', to.meta?.robots || defaultRobots)
 
-    // 5. Update Canonical Link
-    const cleanPath = to.path === '/' ? '/' : to.path
+    // 5. Update Canonical Link (strip query strings & trailing slashes)
+    const cleanPath = to.path.replace(/\/+$/, '') || '/'
     let canonicalTag = document.querySelector('link[rel="canonical"]')
     if (!canonicalTag) {
         canonicalTag = document.createElement('link')
@@ -285,7 +285,7 @@ router.afterEach((to) => {
     if (ogDesc) ogDesc.setAttribute('content', to.meta?.description || defaultDesc)
 
     const ogUrl = document.querySelector('meta[property="og:url"]')
-    if (ogUrl) ogUrl.setAttribute('content', `https://usilai.com${cleanPath}`)
+    if (ogUrl) ogUrl.setAttribute('content', `https://www.usilai.com${cleanPath}`)
 
     // 7. Update Twitter Meta
     const twitterTitle = document.querySelector('meta[name="twitter:title"]')
