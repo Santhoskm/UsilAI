@@ -143,7 +143,7 @@
               <div class="editor-header-titles">
                 <h2 class="card-main-title">Tanglish to Tamil Editor</h2>
                 <p class="card-subtitle">
-                  Type in Tanglish — it converts to Tamil automatically when you press space or punctuation.
+                  Type in Tamil online — use Thanglish to Tamil or English to Tamil typing and convert automatically when you press space.
                 </p>
               </div>
             </div>

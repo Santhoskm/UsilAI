@@ -1,16 +1,19 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { trackEvent } from '@/utils/analytics'
 import HomePage from '@/views/HomePage.vue'
-import TanglishToTamilPage from '@/views/TanglishToTamilPage.vue'
-import TanglishEditorPage from '@/views/TanglishEditorPage.vue'
-import OCRPage from '@/views/OCRPage.vue'
-import PdfToTextPage from '@/views/PdfToTextPage.vue'
-import AudioToTextPage from '@/views/AudioToTextPage.vue'
-import VoiceTypingPage from '@/views/VoiceTypingPage.vue'
-import SubtitleGeneratorPage from '@/views/SubtitleGeneratorPage.vue'
-import GrammarCheckerPage from '@/views/GrammarCheckerPage.vue'
-import ToolsHubPage from '@/views/ToolsHubPage.vue'
-import InfoPage from '@/views/InfoPage.vue'
-import AdminDashboardPage from '@/views/AdminDashboardPage.vue'
+
+// Lazy-load secondary tool, info, and admin routes so OCR/Audio/Admin code only loads when visited
+const TanglishToTamilPage = () => import('@/views/TanglishToTamilPage.vue')
+const TanglishEditorPage = () => import('@/views/TanglishEditorPage.vue')
+const OCRPage = () => import('@/views/OCRPage.vue')
+const PdfToTextPage = () => import('@/views/PdfToTextPage.vue')
+const AudioToTextPage = () => import('@/views/AudioToTextPage.vue')
+const VoiceTypingPage = () => import('@/views/VoiceTypingPage.vue')
+const SubtitleGeneratorPage = () => import('@/views/SubtitleGeneratorPage.vue')
+const GrammarCheckerPage = () => import('@/views/GrammarCheckerPage.vue')
+const ToolsHubPage = () => import('@/views/ToolsHubPage.vue')
+const InfoPage = () => import('@/views/InfoPage.vue')
+const AdminDashboardPage = () => import('@/views/AdminDashboardPage.vue')
 
 // Check authentication helper
 const isAuthenticated = () => {
@@ -26,7 +29,7 @@ const routes = [
         meta: {
             title: 'Tamil AI Tools – Tanglish to Tamil, OCR, Voice | Usil AI',
             description: 'Free Tamil AI tools: type Tanglish and get Tamil, convert Tamil images and PDFs to text, transcribe Tamil audio and make subtitles. No install.',
-            keywords: 'tanglish to tamil, tanglish converter, english to tamil typing, tamil typing online, tamil ocr, tamil speech to text, tamil voice typing, tamil transliteration'
+            keywords: 'Thanglish to Tamil typing, Tanglish to Tamil typing, English to Tamil typing, Tamil typing online, Type in Tamil, tanglish to tamil, tanglish converter, tamil ocr, tamil speech to text, tamil voice typing'
         }
     },
     {
@@ -37,7 +40,7 @@ const routes = [
             requiresAuth: true,
             title: 'Tanglish to Tamil Converter Online — Instant Tamil Typing | Usil AI',
             description: 'Free online Tanglish to Tamil converter. Type naturally in English phonetics and get accurate Unicode Tamil text instantly with AI transliteration.',
-            keywords: 'tanglish to tamil, tanglish to tamil converter, english to tamil typing, tamil phonetic keyboard'
+            keywords: 'Thanglish to Tamil typing, Tanglish to Tamil typing, English to Tamil typing, Tamil typing online, Type in Tamil, tanglish to tamil, tanglish to tamil converter, tamil phonetic keyboard'
         }
     },
     {
@@ -234,7 +237,7 @@ router.afterEach((to) => {
 
     const defaultTitle = 'Tamil AI Tools – Tanglish to Tamil, OCR, Voice | Usil AI'
     const defaultDesc = 'Free Tamil AI tools: type Tanglish and get Tamil, convert Tamil images and PDFs to text, transcribe Tamil audio and make subtitles. No install.'
-    const defaultKeywords = 'tanglish to tamil, tanglish converter, english to tamil typing, tamil typing online, tamil ocr, tamil speech to text, tamil voice typing, tamil transliteration'
+    const defaultKeywords = 'Thanglish to Tamil typing, Tanglish to Tamil typing, English to Tamil typing, Tamil typing online, Type in Tamil, tanglish to tamil, tanglish converter, tamil ocr, tamil speech to text, tamil voice typing'
     const defaultRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 
     // 1. Update Document Title
@@ -293,6 +296,12 @@ router.afterEach((to) => {
 
     const twitterDesc = document.querySelector('meta[name="twitter:description"]')
     if (twitterDesc) twitterDesc.setAttribute('content', to.meta?.description || defaultDesc)
+
+    // 8. Track SPA page view
+    trackEvent('page_view', {
+        page_path: cleanPath,
+        page_title: document.title
+    })
 })
 
 export default router

@@ -1249,6 +1249,7 @@ import Image from '@tiptap/extension-image'
 import { TextStyle } from '@tiptap/extension-text-style'
 import { Color } from '@tiptap/extension-color'
 import Highlight from '@tiptap/extension-highlight'
+import { trackEvent } from '@/utils/analytics'
 
 // Custom TipTap Image extension that preserves width, style, and data-align attributes in ProseMirror HTML
 const CustomImage = Image.extend({
@@ -1631,6 +1632,7 @@ const copyEditorContent = async () => {
   if (!text || !text.trim()) return
   try {
     await navigator.clipboard.writeText(text)
+    trackEvent('copy_output', { tool: 'tanglish' })
     copiedSuccess.value = true
     setTimeout(() => {
       copiedSuccess.value = false
@@ -2781,6 +2783,8 @@ const handleKeyDown = (view, event) => {
 }
 
 // Select suggestion from dropdown
+let hasTrackedTanglishUse = false
+
 const selectSuggestion = (suggestion, index = -1, addSpace = false) => {
   if (!editor.value || !suggestion) return
   
@@ -2793,6 +2797,11 @@ const selectSuggestion = (suggestion, index = -1, addSpace = false) => {
   
   if (currentWordObj.word) {
     replaceWord(view, currentWordObj.start, currentWordObj.end, suggestion.tamil, addSpace)
+
+    if (!hasTrackedTanglishUse) {
+      hasTrackedTanglishUse = true
+      trackEvent('tool_used', { tool: 'tanglish' })
+    }
     
     if (index > 0) {
       // User picked a non-top candidate -> learn correction

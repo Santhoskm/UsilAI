@@ -166,6 +166,7 @@
 import { ref, computed, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTamilOCR } from '@/composables/useTamilOCR'
+import { trackEvent } from '@/utils/analytics'
 
 const router = useRouter()
 const emit = defineEmits(['text-extracted'])
@@ -271,6 +272,7 @@ const processSelectedFiles = async () => {
   if (text) {
     extractedText.value = text
     emit('text-extracted', text)
+    trackEvent('tool_used', { tool: 'tamil_ocr' })
   }
 }
 
@@ -278,6 +280,7 @@ const copyExtractedText = async () => {
   if (!extractedText.value) return
   try {
     await navigator.clipboard.writeText(extractedText.value)
+    trackEvent('copy_output', { tool: 'tamil_ocr' })
     isCopied.value = true
     setTimeout(() => {
       isCopied.value = false

@@ -144,6 +144,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useClaudeGrammarChecker } from '@/composables/useClaudeGrammarChecker'
+import { trackEvent } from '@/utils/analytics'
 
 const emit = defineEmits(['correction-applied'])
 
@@ -155,6 +156,9 @@ const placeholderText = ref('Type Tanglish or Tamil text here... AI will check g
 const checkGrammarText = async () => {
   if (!inputText.value.trim()) return
   await checkGrammar(inputText.value)
+  if (correctionResult.value) {
+    trackEvent('tool_used', { tool: 'grammar_checker' })
+  }
 }
 
 const applyCorrection = () => {
@@ -171,6 +175,7 @@ const clearAll = () => {
 
 const copyText = (text) => {
   navigator.clipboard.writeText(text)
+  trackEvent('copy_output', { tool: 'grammar_checker' })
   // You can add a toast notification here
   alert('Copied to clipboard!')
 }

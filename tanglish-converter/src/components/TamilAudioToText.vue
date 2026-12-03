@@ -394,6 +394,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 import { translateTamilToEnglishAI } from '@/services/apiService'
+import { trackEvent } from '@/utils/analytics'
 
 const emit = defineEmits(['text-extracted'])
 const router = useRouter()
@@ -583,6 +584,10 @@ const stopRecording = () => {
 
   // Clean up Audio Visualizer
   cleanupAudioVisualizer()
+
+  if (tamilTranscript.value.trim()) {
+    trackEvent('tool_used', { tool: 'tamil_voice_typing' })
+  }
 
   // Auto-translate if Tamil text exists and 'both' is selected
   if (outputType.value === 'both' && tamilTranscript.value.trim() && !englishTranslation.value) {
@@ -784,6 +789,7 @@ const runWhisperTranscription = async () => {
       transcriptAccumulated.value = transcribed
       tamilTranscript.value = transcribed
       progress.value = 100
+      trackEvent('tool_used', { tool: 'tamil_audio_to_text' })
 
       if (outputType.value === 'both') {
         await triggerTranslation()
@@ -826,6 +832,7 @@ const triggerTranslation = async () => {
 const copyText = (text, label) => {
   if (!text) return
   navigator.clipboard.writeText(text)
+  trackEvent('copy_output', { tool: 'tamil_audio_to_text' })
   alert(`Copied ${label} to clipboard!`)
 }
 

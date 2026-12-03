@@ -301,6 +301,7 @@ Or paste multiple lines - each line will become a separate subtitle cue."
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { checkGrammarAI } from '@/services/apiService'
+import { trackEvent } from '@/utils/analytics'
 
 const emit = defineEmits(['subtitles-generated'])
 
@@ -499,6 +500,7 @@ const generateSubtitles = async () => {
     generatedSubtitles.value = subtitles
     progress.value = 100
     progressMessage.value = 'Complete!'
+    trackEvent('tool_used', { tool: 'subtitles' })
     
     emit('subtitles-generated', {
       subtitles: generatedSubtitles.value,
@@ -645,6 +647,7 @@ const getCurrentFormat = () => {
 const copyToClipboard = (text) => {
   if (!text) return
   navigator.clipboard.writeText(text)
+  trackEvent('copy_output', { tool: 'subtitles' })
   alert('Copied to clipboard!')
 }
 
@@ -665,6 +668,7 @@ const downloadSRT = () => {
   a.download = `${title.value.replace(/[^a-z0-9]/gi, '_')}_subtitles.srt`
   a.click()
   URL.revokeObjectURL(url)
+  trackEvent('download', { tool: 'subtitles', format: 'srt' })
   closeDropdown()
 }
 
@@ -677,6 +681,7 @@ const downloadVTT = () => {
   a.download = `${title.value.replace(/[^a-z0-9]/gi, '_')}_subtitles.vtt`
   a.click()
   URL.revokeObjectURL(url)
+  trackEvent('download', { tool: 'subtitles', format: 'vtt' })
   closeDropdown()
 }
 
@@ -689,6 +694,7 @@ const downloadASS = () => {
   a.download = `${title.value.replace(/[^a-z0-9]/gi, '_')}_subtitles.ass`
   a.click()
   URL.revokeObjectURL(url)
+  trackEvent('download', { tool: 'subtitles', format: 'ass' })
   closeDropdown()
 }
 

@@ -1,6 +1,7 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { recordUserLogin } from '../services/apiService'
+import { trackEvent } from '../utils/analytics'
 
 const STORAGE_KEY = 'usil_auth_user'
 
@@ -108,6 +109,8 @@ export function useAuth() {
                 picture: userData.picture,
                 provider: 'google'
             }).catch(e => console.warn('Record login error:', e))
+
+            trackEvent('sign_up', { method: 'google' })
 
             return { success: true, user: userData }
         } catch (err) {
