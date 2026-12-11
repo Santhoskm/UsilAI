@@ -37,7 +37,6 @@ const routes = [
         name: 'TanglishToTamil',
         component: TanglishToTamilPage,
         meta: {
-            requiresAuth: true,
             title: 'Tanglish to Tamil Converter Online — Instant Tamil Typing | Usil AI',
             description: 'Free online Tanglish to Tamil converter. Type naturally in English phonetics and get accurate Unicode Tamil text instantly with AI transliteration.',
             keywords: 'Thanglish to Tamil typing, Tanglish to Tamil typing, English to Tamil typing, Tamil typing online, Type in Tamil, tanglish to tamil, tanglish to tamil converter, tamil phonetic keyboard'
@@ -49,7 +48,6 @@ const routes = [
         name: 'TamilDocuments',
         component: TanglishEditorPage,
         meta: {
-            requiresAuth: true,
             title: 'Tamil Document Editor & Word Processor | Usil AI',
             description: 'Compose, format, and save rich Tamil documents online. Real-time Tanglish transliteration, grammar checking, and PDF export with Usil AI.',
             keywords: 'tamil documents, tamil editor, online tamil document writer, tanglish word processor, export tamil to pdf'
@@ -61,7 +59,6 @@ const routes = [
         name: 'OCR',
         component: OCRPage,
         meta: {
-            requiresAuth: true,
             title: 'Tamil OCR — Extract Tamil Text from Images & Scans | Usil AI',
             description: 'Free online Tamil OCR tool. Extract printed Tamil script from photos, documents, book pages, and newspaper clippings with high accuracy.',
             keywords: 'tamil ocr, extract tamil text from image, tamil image to text, scanned tamil to unicode'
@@ -72,7 +69,6 @@ const routes = [
         name: 'PdfToText',
         component: PdfToTextPage,
         meta: {
-            requiresAuth: true,
             title: 'Tamil PDF to Text Converter — Scanned PDF OCR | Usil AI',
             description: 'Convert scanned Tamil PDF pages and document images into editable Unicode Tamil text with AI Vision OCR.',
             keywords: 'tamil pdf to text, extract tamil text from pdf, tamil pdf ocr, scanned tamil pdf converter'
@@ -84,7 +80,6 @@ const routes = [
         name: 'AudioToText',
         component: AudioToTextPage,
         meta: {
-            requiresAuth: true,
             title: 'Tamil Audio to Text & Speech Recognition (குரல்வழி தட்டச்சு) | Usil AI',
             description: 'Convert spoken Tamil audio into accurate Tamil text in real time. Supports live microphone voice typing, audio file transcription, and English translation.',
             keywords: 'tamil audio to text, tamil speech to text, transcribe tamil audio, tamil dictation'
@@ -95,7 +90,6 @@ const routes = [
         name: 'VoiceTyping',
         component: VoiceTypingPage,
         meta: {
-            requiresAuth: true,
             title: 'Tamil Voice Typing Online — Speak in Tamil to Type | Usil AI',
             description: 'Free online Tamil voice typing tool. Speak into your microphone to type accurate Tamil Unicode text hands-free.',
             keywords: 'tamil voice typing, speak in tamil to type, tamil speech typing online, tamil dictation'
@@ -107,7 +101,6 @@ const routes = [
         name: 'SubtitleGenerator',
         component: SubtitleGeneratorPage,
         meta: {
-            requiresAuth: true,
             title: 'Tamil Subtitle Generator (SRT & VTT) | Usil AI',
             description: 'Generate accurate Tamil subtitles and captions for videos with AI. Export to SRT, VTT, and styled text formats.',
             keywords: 'tamil subtitle generator, auto subtitles for tamil video, tamil srt generator, tamil captions'
@@ -118,7 +111,6 @@ const routes = [
         name: 'GrammarChecker',
         component: GrammarCheckerPage,
         meta: {
-            requiresAuth: true,
             title: 'Tamil Grammar & Spell Checker Online | Usil AI',
             description: 'Check Tamil spelling, sandhi rules, and sentence grammar online with AI-powered corrections and suggestions.',
             keywords: 'tamil grammar checker, tamil spell checker, tamil sandhi checker, tamil proofreading'

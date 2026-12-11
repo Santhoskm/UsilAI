@@ -508,6 +508,20 @@
             <span v-else class="convert-check-icon">✓</span>
             <span>{{ convertedAllSuccess ? 'Converted!' : isConvertingAll ? 'Converting...' : 'Convert All' }}</span>
           </button>
+          <button
+            @click="handleSaveDocument"
+            class="toolbar-btn btn-save-doc"
+            :class="{ 'btn-saved-success': savedDocSuccess }"
+            title="Save Document to Cloud"
+          >
+            <svg v-if="!savedDocSuccess" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span v-else>✓</span>
+            <span>{{ savedDocSuccess ? 'Saved!' : 'Save' }}</span>
+          </button>
           <button @click="clearEditor" class="toolbar-btn btn-clear" title="Clear Editor Content">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="3 6 5 6 21 6"></polyline>
@@ -624,7 +638,7 @@
               </button>
             </div>
 
-            <button @click="clearEditor" class="toolbar-btn btn-clear" title="Clear Editor Content">
+          <button @click="clearEditor" class="toolbar-btn btn-clear" title="Clear Editor Content">
               Clear
             </button>
           </div>
@@ -1337,6 +1351,22 @@ const { suggestions: aiSuggestions, convertWord, convertSentence, getSuggestions
 const { checkGrammar, isChecking: aiChecking, error: aiError, correctionResult } = useClaudeGrammarChecker()
 
 const showAuthModal = ref(false)
+const savedDocSuccess = ref(false)
+const pendingSaveAfterAuth = ref(false)
+
+const handleSaveDocument = async () => {
+  if (!isAuthenticated.value) {
+    pendingSaveAfterAuth.value = true
+    showAuthModal.value = true
+    return
+  }
+  await saveActiveFile()
+  savedDocSuccess.value = true
+  setTimeout(() => {
+    savedDocSuccess.value = false
+  }, 2000)
+}
+
 const onAuthSuccess = async () => {
   showAuthModal.value = false
   if (pendingConvertAfterAuth.value) {
@@ -1347,6 +1377,14 @@ const onAuthSuccess = async () => {
   }
   if (props.fullPage || props.enableSidebar) {
     await loadSavedFiles()
+  }
+  if (pendingSaveAfterAuth.value) {
+    pendingSaveAfterAuth.value = false
+    await saveActiveFile()
+    savedDocSuccess.value = true
+    setTimeout(() => {
+      savedDocSuccess.value = false
+    }, 2000)
   }
 }
 
@@ -3816,6 +3854,31 @@ onBeforeUnmount(() => {
   padding: 0;
   gap: 4px;
   flex-shrink: 0;
+}
+
+.toolbar.floating-sticky-toolbar .btn-save-doc {
+  color: #4f46e5;
+  font-weight: 600;
+  padding: 0 9px;
+  height: 29px;
+  border-radius: 6px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+}
+
+.toolbar.floating-sticky-toolbar .btn-save-doc:hover {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+}
+
+.toolbar.floating-sticky-toolbar .btn-save-doc.btn-saved-success {
+  color: #047857;
+  background: #d1fae5;
+  border-color: #a7f3d0;
 }
 
 .toolbar.floating-sticky-toolbar .btn-clear {
