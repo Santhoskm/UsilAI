@@ -103,7 +103,7 @@ function seoStaticRoutesPlugin() {
 
       const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8')
       for (const item of seoRoutes) {
-        const canonicalUrl = `https://www.usilai.com${item.route}`
+        const canonicalUrl = `https://usilai.com${item.route}`
         let html = baseHtml
           .replace(/<title>.*?<\/title>/, `<title>${item.title}</title>`)
           .replace(/<meta name="title" content=".*?" \/>/, `<meta name="title" content="${item.title}" />`)

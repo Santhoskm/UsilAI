@@ -270,7 +270,7 @@ router.afterEach((to) => {
         canonicalTag.setAttribute('rel', 'canonical')
         document.head.appendChild(canonicalTag)
     }
-    canonicalTag.setAttribute('href', `https://www.usilai.com${cleanPath}`)
+    canonicalTag.setAttribute('href', `https://usilai.com${cleanPath}`)
 
     // 6. Update Open Graph Meta
     const ogTitle = document.querySelector('meta[property="og:title"]')
@@ -280,7 +280,7 @@ router.afterEach((to) => {
     if (ogDesc) ogDesc.setAttribute('content', to.meta?.description || defaultDesc)
 
     const ogUrl = document.querySelector('meta[property="og:url"]')
-    if (ogUrl) ogUrl.setAttribute('content', `https://www.usilai.com${cleanPath}`)
+    if (ogUrl) ogUrl.setAttribute('content', `https://usilai.com${cleanPath}`)
 
     // 7. Update Twitter Meta
     const twitterTitle = document.querySelector('meta[name="twitter:title"]')
