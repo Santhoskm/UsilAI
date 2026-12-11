@@ -132,6 +132,9 @@ export default defineConfig({
     vueDevTools(),
     seoStaticRoutesPlugin(),
   ],
+  build: {
+    cssCodeSplit: false,
+  },
   server: {
     host: '0.0.0.0',   // allow access from your IP (192.168.1.8)
     port: 5173,
