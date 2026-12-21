@@ -8,7 +8,7 @@ import time
 
 from app.database import get_db
 from app.models.blog_post import BlogPost
-from app.api.v1.admin import require_admin_auth
+from app.api.v1.admin import get_current_admin
 
 router = APIRouter(tags=["blog"])
 
@@ -77,7 +77,7 @@ async def get_published_post(slug: str, db: AsyncSession = Depends(get_db)):
 
 @router.get("/admin/blog")
 async def admin_list_posts(
-    _: str = Depends(require_admin_auth),
+    _: str = Depends(get_current_admin),
     db: AsyncSession = Depends(get_db),
 ):
     result = await db.execute(
@@ -90,7 +90,7 @@ async def admin_list_posts(
 @router.post("/admin/blog")
 async def admin_create_post(
     payload: BlogPostPayload,
-    _: str = Depends(require_admin_auth),
+    _: str = Depends(get_current_admin),
     db: AsyncSession = Depends(get_db),
 ):
     base_slug = _slugify(payload.slug or payload.title)
@@ -120,7 +120,7 @@ async def admin_create_post(
 async def admin_update_post(
     post_id: int,
     payload: BlogPostPayload,
-    _: str = Depends(require_admin_auth),
+    _: str = Depends(get_current_admin),
     db: AsyncSession = Depends(get_db),
 ):
     result = await db.execute(select(BlogPost).where(BlogPost.id == post_id))
@@ -154,7 +154,7 @@ async def admin_update_post(
 @router.delete("/admin/blog/{post_id}")
 async def admin_delete_post(
     post_id: int,
-    _: str = Depends(require_admin_auth),
+    _: str = Depends(get_current_admin),
     db: AsyncSession = Depends(get_db),
 ):
     result = await db.execute(select(BlogPost).where(BlogPost.id == post_id))
