@@ -12,6 +12,7 @@ const VoiceTypingPage = () => import('@/views/VoiceTypingPage.vue')
 const SubtitleGeneratorPage = () => import('@/views/SubtitleGeneratorPage.vue')
 const GrammarCheckerPage = () => import('@/views/GrammarCheckerPage.vue')
 const ToolsHubPage = () => import('@/views/ToolsHubPage.vue')
+const BlogPage = () => import('@/views/BlogPage.vue')
 const InfoPage = () => import('@/views/InfoPage.vue')
 const AdminDashboardPage = () => import('@/views/AdminDashboardPage.vue')
 
@@ -173,9 +174,8 @@ const routes = [
     {
         path: '/blog',
         name: 'Blog',
-        component: InfoPage,
+        component: BlogPage,
         meta: {
-            pageKey: 'blog',
             title: 'Usil AI Blog — Tamil Typing, OCR & Subtitle Guides',
             description: 'Tutorials and guides on Tanglish to Tamil typing, Tamil OCR digitization, voice typing, and video subtitles.',
             keywords: 'tamil typing guide, tanglish tips, tamil ocr guide, tamil subtitle tutorial'
