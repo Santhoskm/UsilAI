@@ -99,12 +99,80 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { fetchPublicBlogPosts } from '@/services/apiService'
 
 const selectedCategory = ref('All')
 const activeArticleSlug = ref(null)
+const dbPosts = ref([])
 
-const categories = ['All', 'Typing Guide', 'OCR & PDF', 'Voice & Audio', 'Subtitles']
+const categories = computed(() => {
+  const base = ['All', 'Typing Guide', 'OCR & PDF', 'Voice & Audio', 'Subtitles']
+  for (const p of dbPosts.value) {
+    if (p.category && !base.includes(p.category)) {
+      base.push(p.category)
+    }
+  }
+  return base
+})
+
+const parseContentToSections = (rawContent) => {
+  const lines = (rawContent || '').split(/\r?\n/)
+  const sections = []
+  let current = { heading: '', paragraphs: [], bullets: [] }
+
+  const pushCurrent = () => {
+    if (current.heading || current.paragraphs.length || current.bullets.length) {
+      sections.push(current)
+    }
+  }
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim()
+    if (!line) continue
+    if (line.startsWith('## ')) {
+      pushCurrent()
+      current = { heading: line.slice(3).trim(), paragraphs: [], bullets: [] }
+    } else if (line.startsWith('- ') || line.startsWith('* ')) {
+      current.bullets.push(line.slice(2).trim())
+    } else {
+      current.paragraphs.push(line)
+    }
+  }
+  pushCurrent()
+  return sections.length ? sections : [{ heading: '', paragraphs: [rawContent || ''], bullets: [] }]
+}
+
+const formatDateLabel = (isoStr) => {
+  if (!isoStr) return 'Recent'
+  try {
+    return new Date(isoStr).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    })
+  } catch {
+    return 'Recent'
+  }
+}
+
+onMounted(async () => {
+  const res = await fetchPublicBlogPosts()
+  const list = res?.posts || []
+  dbPosts.value = list.map((p) => ({
+    slug: p.slug,
+    category: p.category || 'General',
+    date: p.created_at || '',
+    dateLabel: formatDateLabel(p.created_at),
+    readTime: p.read_time || '3 min read',
+    title: p.title,
+    summary: p.summary || '',
+    toolTo: p.tool_path || '/',
+    toolLabel: p.tool_label || 'Open Usil AI',
+    ctaDescription: p.summary || 'Try this tool on Usil AI.',
+    sections: parseContentToSections(p.content)
+  }))
+})
 
 const posts = [
   {
@@ -227,14 +295,20 @@ const posts = [
   }
 ]
 
+const allPosts = computed(() => {
+  const dbSlugs = new Set(dbPosts.value.map(p => p.slug))
+  const fallback = posts.filter(p => !dbSlugs.has(p.slug))
+  return [...dbPosts.value, ...fallback]
+})
+
 const filteredPosts = computed(() => {
-  if (selectedCategory.value === 'All') return posts
-  return posts.filter(p => p.category === selectedCategory.value)
+  if (selectedCategory.value === 'All') return allPosts.value
+  return allPosts.value.filter(p => p.category === selectedCategory.value)
 })
 
 const activeArticle = computed(() => {
   if (!activeArticleSlug.value) return null
-  return posts.find(p => p.slug === activeArticleSlug.value) || null
+  return allPosts.value.find(p => p.slug === activeArticleSlug.value) || null
 })
 
 const openArticle = (slug) => {

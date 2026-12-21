@@ -711,6 +711,71 @@ export async function deleteAdminLoginRecord(loginId) {
 }
 
 /**
+ * ── Blog CMS APIs (Public + Admin) ────────────────────────────────────────
+ */
+
+export async function fetchPublicBlogPosts() {
+    try {
+        const response = await fetch(`${API_BASE}/blog/posts`)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return await response.json()
+    } catch (err) {
+        console.error('[Blog API] Fetch public posts failed:', err)
+        return { posts: [] }
+    }
+}
+
+export async function fetchAdminBlogPosts() {
+    const response = await fetch(`${API_BASE}/admin/blog`, {
+        headers: getAdminHeaders()
+    })
+    if (response.status === 401) {
+        adminLogout()
+        throw new Error('Unauthorized: Admin session expired')
+    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    return await response.json()
+}
+
+export async function createAdminBlogPost(payload) {
+    const response = await fetch(`${API_BASE}/admin/blog`, {
+        method: 'POST',
+        headers: getAdminHeaders(),
+        body: JSON.stringify(payload)
+    })
+    if (!response.ok) {
+        const errData = await response.json().catch(() => ({}))
+        throw new Error(errData.detail || `HTTP ${response.status}`)
+    }
+    return await response.json()
+}
+
+export async function updateAdminBlogPost(postId, payload) {
+    const response = await fetch(`${API_BASE}/admin/blog/${postId}`, {
+        method: 'PUT',
+        headers: getAdminHeaders(),
+        body: JSON.stringify(payload)
+    })
+    if (!response.ok) {
+        const errData = await response.json().catch(() => ({}))
+        throw new Error(errData.detail || `HTTP ${response.status}`)
+    }
+    return await response.json()
+}
+
+export async function deleteAdminBlogPost(postId) {
+    const response = await fetch(`${API_BASE}/admin/blog/${postId}`, {
+        method: 'DELETE',
+        headers: getAdminHeaders()
+    })
+    if (!response.ok) {
+        const errData = await response.json().catch(() => ({}))
+        throw new Error(errData.detail || `HTTP ${response.status}`)
+    }
+    return await response.json()
+}
+
+/**
  * ── Backend AI Tools APIs (Secure Server-Side Claude Calls) ────────────────
  */
 

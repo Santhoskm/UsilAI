@@ -189,6 +189,16 @@
             </svg>
             User Documents (PostgreSQL)
           </button>
+          <button
+            @click="activeTab = 'blog'; loadAdminBlogPosts()"
+            :class="['tab-btn', { active: activeTab === 'blog' }]"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            Blog Posts
+          </button>
         </nav>
       </header>
 
@@ -1193,6 +1203,164 @@
             </div>
           </div>
         </section>
+
+        <!-- ─────────────────── TAB 6: BLOG POSTS CMS ─────────────────── -->
+        <section v-if="activeTab === 'blog'" class="tab-panel">
+          <div class="card glass blog-editor-card">
+            <div class="card-header">
+              <div>
+                <h3>{{ editingBlogId ? 'Edit Blog Post' : 'Write New Blog Post' }}</h3>
+                <p class="card-sub">Published posts appear immediately on https://usilai.com/blog</p>
+              </div>
+              <router-link to="/blog" target="_blank" class="btn-secondary-sm">View Live Blog →</router-link>
+            </div>
+
+            <form @submit.prevent="submitBlogPost" class="blog-admin-form">
+              <div class="blog-form-grid">
+                <div class="form-group">
+                  <label>Post Title *</label>
+                  <input
+                    v-model="blogForm.title"
+                    type="text"
+                    required
+                    placeholder="e.g. How to Type Tamil Fast Using Tanglish"
+                    class="admin-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Category</label>
+                  <select v-model="blogForm.category" class="admin-input">
+                    <option value="Typing Guide">Typing Guide</option>
+                    <option value="OCR & PDF">OCR &amp; PDF</option>
+                    <option value="Voice & Audio">Voice &amp; Audio</option>
+                    <option value="Subtitles">Subtitles</option>
+                    <option value="Updates">Updates</option>
+                    <option value="General">General</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Read Time</label>
+                  <input
+                    v-model="blogForm.read_time"
+                    type="text"
+                    placeholder="3 min read"
+                    class="admin-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Linked Tool Page</label>
+                  <select v-model="blogForm.tool_path" @change="syncBlogToolLabel" class="admin-input">
+                    <option value="/">Tanglish Editor (Home)</option>
+                    <option value="/tanglish-to-tamil">Tanglish to Tamil Converter</option>
+                    <option value="/tamil-ocr">Tamil OCR</option>
+                    <option value="/tamil-pdf-to-text">Tamil PDF to Text</option>
+                    <option value="/tamil-audio-to-text">Tamil Audio to Text</option>
+                    <option value="/tamil-voice-typing">Tamil Voice Typing</option>
+                    <option value="/tamil-subtitle-generator">Tamil Subtitle Generator</option>
+                    <option value="/tamil-grammar-checker">Tamil Grammar Checker</option>
+                    <option value="/tamil-documents">Tamil Documents</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Short Summary *</label>
+                <textarea
+                  v-model="blogForm.summary"
+                  rows="2"
+                  required
+                  placeholder="Brief 1-2 sentence summary shown on the blog feed..."
+                  class="admin-input"
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Article Content * <span class="hint-text">(Use blank lines for paragraphs, "## Heading" for subheadings, "- item" for bullets)</span></label>
+                <textarea
+                  v-model="blogForm.content"
+                  rows="10"
+                  required
+                  placeholder="Write your full article here..."
+                  class="admin-input blog-content-textarea"
+                ></textarea>
+              </div>
+
+              <div class="blog-form-footer">
+                <label class="publish-checkbox">
+                  <input type="checkbox" v-model="blogForm.is_published" />
+                  <span>Publish immediately on /blog</span>
+                </label>
+
+                <div class="blog-form-actions">
+                  <button
+                    v-if="editingBlogId"
+                    type="button"
+                    @click="resetBlogForm"
+                    class="btn-secondary-sm"
+                  >
+                    Cancel Edit
+                  </button>
+                  <button type="submit" :disabled="isSavingBlog" class="btn-primary-sm">
+                    {{ isSavingBlog ? 'Saving...' : editingBlogId ? 'Update Post' : 'Publish Blog Post' }}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Blog Posts Table -->
+          <div class="card glass" style="margin-top: 20px;">
+            <div class="card-header">
+              <div>
+                <h3>All Blog Posts ({{ blogPosts.length }})</h3>
+                <p class="card-sub">Edit or delete any published post or draft</p>
+              </div>
+              <button @click="loadAdminBlogPosts" class="btn-secondary-sm">Refresh</button>
+            </div>
+
+            <div v-if="isLoadingBlog" class="loading-box">Loading blog posts...</div>
+            <div v-else-if="blogPosts.length === 0" class="empty-box">No admin blog posts yet. Write your first post above!</div>
+            <div v-else class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th class="text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="post in blogPosts" :key="post.id">
+                    <td>
+                      <div class="blog-row-title">{{ post.title }}</div>
+                      <div class="text-muted text-xs">/{{ post.slug }}</div>
+                    </td>
+                    <td>{{ post.category }}</td>
+                    <td>
+                      <span :class="['status-pill', post.is_published ? 'published' : 'draft']">
+                        {{ post.is_published ? 'Published' : 'Draft' }}
+                      </span>
+                    </td>
+                    <td>{{ post.created_at ? new Date(post.created_at).toLocaleDateString() : '-' }}</td>
+                    <td class="actions-cell text-center">
+                      <button @click="editBlogPost(post)" class="btn-action edit" title="Edit Post">
+                        Edit
+                      </button>
+                      <button @click="removeBlogPost(post)" class="btn-action delete" title="Delete Post">
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </main>
 
       <!-- ─────────────────── ADD / EDIT WORD MODAL ─────────────────── -->
@@ -1379,11 +1547,121 @@ import {
   deleteAdminDocumentById,
   fetchAdminLoginAnalytics,
   fetchAdminLogins,
-  deleteAdminLoginRecord
+  deleteAdminLoginRecord,
+  fetchAdminBlogPosts,
+  createAdminBlogPost,
+  updateAdminBlogPost,
+  deleteAdminBlogPost
 } from '@/services/apiService'
 
 // Tab state
 const activeTab = ref('overview')
+
+// ── Blog CMS State & Handlers ───────────────────────────────────────────────
+const blogPosts = ref([])
+const isLoadingBlog = ref(false)
+const isSavingBlog = ref(false)
+const editingBlogId = ref(null)
+
+const toolLabelMap = {
+  '/': 'Open Usil AI',
+  '/tanglish-to-tamil': 'Open Tanglish to Tamil Converter',
+  '/tamil-ocr': 'Open Tamil OCR Tool',
+  '/tamil-pdf-to-text': 'Open Tamil PDF to Text',
+  '/tamil-audio-to-text': 'Open Tamil Audio to Text',
+  '/tamil-voice-typing': 'Open Tamil Voice Typing',
+  '/tamil-subtitle-generator': 'Open Tamil Subtitle Generator',
+  '/tamil-grammar-checker': 'Open Tamil Grammar Checker',
+  '/tamil-documents': 'Open Tamil Documents'
+}
+
+const blogForm = ref({
+  title: '',
+  category: 'Typing Guide',
+  read_time: '3 min read',
+  summary: '',
+  content: '',
+  tool_path: '/tanglish-to-tamil',
+  tool_label: 'Open Tanglish to Tamil Converter',
+  is_published: true
+})
+
+const syncBlogToolLabel = () => {
+  blogForm.value.tool_label = toolLabelMap[blogForm.value.tool_path] || 'Open Usil AI'
+}
+
+const resetBlogForm = () => {
+  editingBlogId.value = null
+  blogForm.value = {
+    title: '',
+    category: 'Typing Guide',
+    read_time: '3 min read',
+    summary: '',
+    content: '',
+    tool_path: '/tanglish-to-tamil',
+    tool_label: 'Open Tanglish to Tamil Converter',
+    is_published: true
+  }
+}
+
+const loadAdminBlogPosts = async () => {
+  isLoadingBlog.value = true
+  try {
+    const data = await fetchAdminBlogPosts()
+    blogPosts.value = data.posts || []
+  } catch (err) {
+    showToast(err.message || 'Failed to load blog posts', 'error')
+  } finally {
+    isLoadingBlog.value = false
+  }
+}
+
+const editBlogPost = (post) => {
+  editingBlogId.value = post.id
+  blogForm.value = {
+    title: post.title || '',
+    category: post.category || 'Typing Guide',
+    read_time: post.read_time || '3 min read',
+    summary: post.summary || '',
+    content: post.content || '',
+    tool_path: post.tool_path || '/',
+    tool_label: post.tool_label || 'Open Usil AI',
+    is_published: !!post.is_published
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+const submitBlogPost = async () => {
+  if (!blogForm.value.title.trim() || !blogForm.value.content.trim()) return
+  isSavingBlog.value = true
+  try {
+    if (editingBlogId.value) {
+      await updateAdminBlogPost(editingBlogId.value, blogForm.value)
+      showToast('Blog post updated successfully')
+    } else {
+      await createAdminBlogPost(blogForm.value)
+      showToast('Blog post published successfully')
+    }
+    resetBlogForm()
+    await loadAdminBlogPosts()
+  } catch (err) {
+    showToast(err.message || 'Failed to save blog post', 'error')
+  } finally {
+    isSavingBlog.value = false
+  }
+}
+
+const removeBlogPost = async (post) => {
+  if (!confirm(`Delete blog post "${post.title}"?`)) return
+  try {
+    await deleteAdminBlogPost(post.id)
+    showToast('Blog post deleted')
+    if (editingBlogId.value === post.id) resetBlogForm()
+    await loadAdminBlogPosts()
+  } catch (err) {
+    showToast(err.message || 'Failed to delete blog post', 'error')
+  }
+}
 
 // Direct SQLAdmin Portal URL (proxied through Nginx on port 80)
 const sqlAdminUrl = '/sqladmin/'
@@ -3411,5 +3689,119 @@ onMounted(async () => {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+.blog-admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blog-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.admin-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+}
+
+.blog-content-textarea {
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.hint-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.blog-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.publish-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.blog-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary-sm {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary-sm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary-sm {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.blog-row-title {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.status-pill.published {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-pill.draft {
+  background: #f1f5f9;
+  color: #475569;
 }
 </style>

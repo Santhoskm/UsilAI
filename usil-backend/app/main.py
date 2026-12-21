@@ -13,9 +13,11 @@ from app.api.v1 import rerank
 from app.api.v1 import admin as admin_api
 from app.api.v1 import documents
 from app.api.v1 import auth
+from app.api.v1 import blog as blog_api
 from app.models.word import Word, UserWordFrequency
 from app.models.document import UserDocument
 from app.models.user_login import UserLogin
+from app.models.blog_post import BlogPost
 
 load_dotenv()
 
@@ -157,6 +159,8 @@ app.include_router(documents.router, prefix="/api/usil")
 app.include_router(documents.router, prefix="/api/v1")
 app.include_router(auth.router, prefix="/api/usil")
 app.include_router(auth.router, prefix="/api/v1")
+app.include_router(blog_api.router, prefix="/api/usil")
+app.include_router(blog_api.router, prefix="/api/v1")
 
 
 @app.on_event("startup")
