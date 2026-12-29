@@ -224,18 +224,18 @@ function renderPrerenderedBody(item) {
       <nav aria-label="Primary navigation" style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-family:Inter,'Noto Sans Tamil',sans-serif;">
         <a href="/" style="font-weight:800;font-size:18px;color:#0f172a;text-decoration:none;">Usil AI</a>
         <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px;">
-          <a href="/tanglish-to-tamil" style="color:#334155;text-decoration:none;">Tanglish to Tamil</a>
-          <a href="/tamil-ocr" style="color:#334155;text-decoration:none;">Tamil OCR</a>
-          <a href="/tamil-pdf-to-text" style="color:#334155;text-decoration:none;">Tamil PDF to Text</a>
-          <a href="/tamil-audio-to-text" style="color:#334155;text-decoration:none;">Tamil Audio to Text</a>
-          <a href="/tamil-voice-typing" style="color:#334155;text-decoration:none;">Tamil Voice Typing</a>
-          <a href="/tamil-subtitle-generator" style="color:#334155;text-decoration:none;">Subtitles</a>
-          <a href="/tamil-grammar-checker" style="color:#334155;text-decoration:none;">Grammar Checker</a>
-          <a href="/tamil-documents" style="color:#334155;text-decoration:none;">Documents</a>
-          <a href="/tamil-ai-tools" style="color:#334155;text-decoration:none;">All Tools</a>
-          <a href="/about" style="color:#334155;text-decoration:none;">About</a>
-          <a href="/blog" style="color:#334155;text-decoration:none;">Blog</a>
-          <a href="/contact" style="color:#334155;text-decoration:none;">Contact</a>
+          <a href="/tanglish-to-tamil/" style="color:#334155;text-decoration:none;">Tanglish to Tamil</a>
+          <a href="/tamil-ocr/" style="color:#334155;text-decoration:none;">Tamil OCR</a>
+          <a href="/tamil-pdf-to-text/" style="color:#334155;text-decoration:none;">Tamil PDF to Text</a>
+          <a href="/tamil-audio-to-text/" style="color:#334155;text-decoration:none;">Tamil Audio to Text</a>
+          <a href="/tamil-voice-typing/" style="color:#334155;text-decoration:none;">Tamil Voice Typing</a>
+          <a href="/tamil-subtitle-generator/" style="color:#334155;text-decoration:none;">Subtitles</a>
+          <a href="/tamil-grammar-checker/" style="color:#334155;text-decoration:none;">Grammar Checker</a>
+          <a href="/tamil-documents/" style="color:#334155;text-decoration:none;">Documents</a>
+          <a href="/tamil-ai-tools/" style="color:#334155;text-decoration:none;">All Tools</a>
+          <a href="/about/" style="color:#334155;text-decoration:none;">About</a>
+          <a href="/blog/" style="color:#334155;text-decoration:none;">Blog</a>
+          <a href="/contact/" style="color:#334155;text-decoration:none;">Contact</a>
         </div>
       </nav>
     </header>
@@ -257,11 +257,11 @@ ${featureItems}
       </section>
     </main>
     <footer style="border-top:1px solid #e2e8f0;padding:24px;text-align:center;font-size:13px;color:#64748b;font-family:Inter,'Noto Sans Tamil',sans-serif;">
-      <a href="/about" style="color:#475569;margin:0 8px;">About</a>
-      <a href="/blog" style="color:#475569;margin:0 8px;">Blog</a>
-      <a href="/contact" style="color:#475569;margin:0 8px;">Contact</a>
-      <a href="/privacy" style="color:#475569;margin:0 8px;">Privacy</a>
-      <a href="/terms" style="color:#475569;margin:0 8px;">Terms</a>
+      <a href="/about/" style="color:#475569;margin:0 8px;">About</a>
+      <a href="/blog/" style="color:#475569;margin:0 8px;">Blog</a>
+      <a href="/contact/" style="color:#475569;margin:0 8px;">Contact</a>
+      <a href="/privacy/" style="color:#475569;margin:0 8px;">Privacy</a>
+      <a href="/terms/" style="color:#475569;margin:0 8px;">Terms</a>
     </footer>
   </div>`
 }

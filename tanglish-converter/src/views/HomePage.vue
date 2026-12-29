@@ -17,7 +17,7 @@
           <!-- Feature Pills Bar -->
           <div class="hero-features-bar">
             <router-link 
-              to="/tanglish-to-tamil" 
+              to="/tanglish-to-tamil/" 
               class="feature-chip active-chip" 
               title="Tanglish to Tamil Converter"
             >
@@ -29,7 +29,7 @@
             </router-link>
 
             <router-link 
-              to="/tamil-documents" 
+              to="/tamil-documents/" 
               class="feature-chip" 
               title="Tamil Documents & Notes"
             >
@@ -45,7 +45,7 @@
             </router-link>
 
             <router-link 
-              to="/tamil-ocr" 
+              to="/tamil-ocr/" 
               class="feature-chip" 
               title="Tamil OCR Text Extraction"
             >
@@ -59,7 +59,7 @@
             </router-link>
 
             <router-link 
-              to="/tamil-audio-to-text" 
+              to="/tamil-audio-to-text/" 
               class="feature-chip" 
               title="Tamil Audio Transcription"
             >
@@ -74,7 +74,7 @@
             </router-link>
 
             <router-link 
-              to="/tamil-subtitle-generator" 
+              to="/tamil-subtitle-generator/" 
               class="feature-chip" 
               title="Tamil Subtitles"
             >
@@ -168,7 +168,7 @@
             <div class="tools-stack">
               <!-- Tool 1: Tamil Documents & Cloud Workspace -->
               <router-link 
-                to="/tamil-documents"
+                to="/tamil-documents/"
                 class="tool-feature-item docs-theme"
               >
                 <div class="tool-icon-box">
@@ -189,7 +189,7 @@
 
               <!-- Tool 2: OCR Text Extraction -->
               <router-link 
-                to="/tamil-ocr"
+                to="/tamil-ocr/"
                 class="tool-feature-item ocr-theme"
               >
                 <div class="tool-icon-box">
@@ -207,7 +207,7 @@
 
               <!-- Tool 3: Audio Transcription -->
               <router-link 
-                to="/tamil-audio-to-text"
+                to="/tamil-audio-to-text/"
                 class="tool-feature-item audio-theme"
               >
                 <div class="tool-icon-box">
@@ -226,7 +226,7 @@
 
               <!-- Tool 4: Tamil Subtitles -->
               <router-link 
-                to="/tamil-subtitle-generator"
+                to="/tamil-subtitle-generator/"
                 class="tool-feature-item subtitles-theme"
               >
                 <div class="tool-icon-box">
@@ -246,7 +246,7 @@
 
               <!-- Tool 5: Tamil Grammar Checker -->
               <router-link 
-                to="/tamil-grammar-checker"
+                to="/tamil-grammar-checker/"
                 class="tool-feature-item docs-theme"
               >
                 <div class="tool-icon-box">
@@ -264,7 +264,7 @@
             </div>
 
             <div class="all-tools-footer-link">
-              <router-link to="/tamil-ai-tools" class="view-all-tools-link">
+              <router-link to="/tamil-ai-tools/" class="view-all-tools-link">
                 View all Tamil AI tools (PDF to Text, Voice Typing &amp; more) →
               </router-link>
             </div>

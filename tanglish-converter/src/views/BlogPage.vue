@@ -183,7 +183,7 @@ const posts = [
     readTime: '4 min read',
     title: 'How to Type Tamil Fast Using Tanglish (English to Tamil Typing Guide)',
     summary: 'Learn how phonetic Tanglish typing lets anyone type pure Tamil Unicode online without memorizing Tamil99 or Inscript keyboard layouts.',
-    toolTo: '/tanglish-to-tamil',
+    toolTo: '/tanglish-to-tamil/',
     toolLabel: 'Open Tanglish to Tamil Converter',
     ctaDescription: 'Convert Thanglish and English phonetics into accurate Tamil script instantly.',
     sections: [
@@ -215,7 +215,7 @@ const posts = [
     readTime: '4 min read',
     title: 'Digitizing Printed Tamil Books, Newspapers & PDFs with AI OCR',
     summary: 'Turn photographed book pages, archival documents, and scanned Tamil PDFs into editable Unicode text in seconds.',
-    toolTo: '/tamil-ocr',
+    toolTo: '/tamil-ocr/',
     toolLabel: 'Open Tamil OCR Tool',
     ctaDescription: 'Extract clean Tamil and English text from photos, scans, and PDF screenshots.',
     sections: [
@@ -247,7 +247,7 @@ const posts = [
     readTime: '3 min read',
     title: 'Tamil Voice Typing & Audio to Text: Speak Tamil, Get Instant Text',
     summary: 'Dictate Tamil articles hands-free using your microphone or transcribe recorded Tamil interviews and voice notes into text.',
-    toolTo: '/tamil-audio-to-text',
+    toolTo: '/tamil-audio-to-text/',
     toolLabel: 'Open Tamil Audio to Text',
     ctaDescription: 'Record live Tamil speech or upload audio files with optional English translation.',
     sections: [
@@ -274,7 +274,7 @@ const posts = [
     readTime: '3 min read',
     title: 'Creating Synced Tamil Video Subtitles (SRT & VTT) for YouTube & Reels',
     summary: 'Boost watch time and accessibility on your Tamil videos by generating clean, properly timed SRT and VTT subtitle files.',
-    toolTo: '/tamil-subtitle-generator',
+    toolTo: '/tamil-subtitle-generator/',
     toolLabel: 'Open Tamil Subtitle Generator',
     ctaDescription: 'Create, preview, grammar-check, and export SRT, VTT, and ASS subtitle files.',
     sections: [

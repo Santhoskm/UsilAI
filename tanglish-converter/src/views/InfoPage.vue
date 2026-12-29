@@ -9,11 +9,11 @@
 
       <!-- Clean Tab Navigation -->
       <nav class="info-tabs" aria-label="Information pages">
-        <router-link to="/about" class="info-tab" active-class="active">About</router-link>
-        <router-link to="/blog" class="info-tab" active-class="active">Blog</router-link>
-        <router-link to="/contact" class="info-tab" active-class="active">Contact</router-link>
-        <router-link to="/privacy" class="info-tab" active-class="active">Privacy</router-link>
-        <router-link to="/terms" class="info-tab" active-class="active">Terms</router-link>
+        <router-link to="/about/" class="info-tab" active-class="active">About</router-link>
+        <router-link to="/blog/" class="info-tab" active-class="active">Blog</router-link>
+        <router-link to="/contact/" class="info-tab" active-class="active">Contact</router-link>
+        <router-link to="/privacy/" class="info-tab" active-class="active">Privacy</router-link>
+        <router-link to="/terms/" class="info-tab" active-class="active">Terms</router-link>
       </nav>
     </header>
 
@@ -77,7 +77,7 @@
       </div>
       <div class="cta-buttons">
         <router-link to="/" class="cta-btn-primary">Open Tanglish Editor</router-link>
-        <router-link to="/tamil-ai-tools" class="cta-btn-secondary">All Tamil AI Tools</router-link>
+        <router-link to="/tamil-ai-tools/" class="cta-btn-secondary">All Tamil AI Tools</router-link>
       </div>
     </div>
   </div>

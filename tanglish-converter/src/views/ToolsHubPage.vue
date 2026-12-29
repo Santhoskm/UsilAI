@@ -78,7 +78,7 @@
 <script setup>
 const tools = [
   {
-    to: '/tanglish-to-tamil',
+    to: '/tanglish-to-tamil/',
     kind: 'tanglish',
     category: 'Transliteration',
     title: 'Tanglish to Tamil Converter',
@@ -87,7 +87,7 @@ const tools = [
     color: '#4338ca'
   },
   {
-    to: '/tamil-ocr',
+    to: '/tamil-ocr/',
     kind: 'ocr',
     category: 'Vision OCR',
     title: 'Tamil OCR – Image to Text',
@@ -96,7 +96,7 @@ const tools = [
     color: '#7e22ce'
   },
   {
-    to: '/tamil-pdf-to-text',
+    to: '/tamil-pdf-to-text/',
     kind: 'pdf',
     category: 'Document OCR',
     title: 'Tamil PDF to Text',
@@ -105,7 +105,7 @@ const tools = [
     color: '#3730a3'
   },
   {
-    to: '/tamil-audio-to-text',
+    to: '/tamil-audio-to-text/',
     kind: 'audio',
     category: 'Speech Recognition',
     title: 'Tamil Audio to Text',
@@ -114,7 +114,7 @@ const tools = [
     color: '#065f46'
   },
   {
-    to: '/tamil-voice-typing',
+    to: '/tamil-voice-typing/',
     kind: 'voice',
     category: 'Dictation',
     title: 'Tamil Voice Typing',
@@ -123,7 +123,7 @@ const tools = [
     color: '#047857'
   },
   {
-    to: '/tamil-subtitle-generator',
+    to: '/tamil-subtitle-generator/',
     kind: 'subtitle',
     category: 'Video Subtitles',
     title: 'Tamil Subtitle Generator',
@@ -132,7 +132,7 @@ const tools = [
     color: '#be185d'
   },
   {
-    to: '/tamil-grammar-checker',
+    to: '/tamil-grammar-checker/',
     kind: 'grammar',
     category: 'Proofreading',
     title: 'Tamil Grammar & Spell Checker',
@@ -141,7 +141,7 @@ const tools = [
     color: '#b45309'
   },
   {
-    to: '/tamil-documents',
+    to: '/tamil-documents/',
     kind: 'docs',
     category: 'Workspace',
     title: 'Tamil Documents',

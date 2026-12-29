@@ -21,17 +21,17 @@
       <!-- Center Navigation Links -->
       <div class="nav-links">
         <template v-if="isAuthenticated">
-          <router-link to="/tamil-documents" class="nav-link" active-class="active">Editor</router-link>
-          <router-link to="/tamil-ocr" class="nav-link" active-class="active">OCR</router-link>
-          <router-link to="/tamil-audio-to-text" class="nav-link" active-class="active">Audio</router-link>
-          <router-link to="/tamil-subtitle-generator" class="nav-link" active-class="active">Subtitles</router-link>
+          <router-link to="/tamil-documents/" class="nav-link" active-class="active">Editor</router-link>
+          <router-link to="/tamil-ocr/" class="nav-link" active-class="active">OCR</router-link>
+          <router-link to="/tamil-audio-to-text/" class="nav-link" active-class="active">Audio</router-link>
+          <router-link to="/tamil-subtitle-generator/" class="nav-link" active-class="active">Subtitles</router-link>
           <span class="nav-links-divider" aria-hidden="true"></span>
         </template>
-        <router-link to="/about" class="nav-link" active-class="active">About</router-link>
-        <router-link to="/blog" class="nav-link" active-class="active">Blog</router-link>
-        <router-link to="/contact" class="nav-link" active-class="active">Contact</router-link>
-        <router-link to="/privacy" class="nav-link" active-class="active">Privacy</router-link>
-        <router-link to="/terms" class="nav-link" active-class="active">Terms</router-link>
+        <router-link to="/about/" class="nav-link" active-class="active">About</router-link>
+        <router-link to="/blog/" class="nav-link" active-class="active">Blog</router-link>
+        <router-link to="/contact/" class="nav-link" active-class="active">Contact</router-link>
+        <router-link to="/privacy/" class="nav-link" active-class="active">Privacy</router-link>
+        <router-link to="/terms/" class="nav-link" active-class="active">Terms</router-link>
       </div>
 
       <!-- Right Section -->
@@ -75,7 +75,7 @@
               <div class="user-email">{{ user?.email }}</div>
             </div>
             <div class="dropdown-divider"></div>
-            <router-link to="/tamil-documents" class="dropdown-item" @click="showUserMenu = false">
+            <router-link to="/tamil-documents/" class="dropdown-item" @click="showUserMenu = false">
               <span class="dropdown-icon">📄</span>
               <span>Tamil Documents</span>
             </router-link>

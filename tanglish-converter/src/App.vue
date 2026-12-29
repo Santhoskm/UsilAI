@@ -31,26 +31,26 @@
         <div class="footer-links-group">
           <div class="footer-col">
             <h4 class="footer-col-title">Tamil Tools</h4>
-            <router-link to="/tanglish-to-tamil">Tanglish to Tamil</router-link>
-            <router-link to="/tamil-ocr">Tamil OCR</router-link>
-            <router-link to="/tamil-pdf-to-text">Tamil PDF to Text</router-link>
-            <router-link to="/tamil-audio-to-text">Tamil Audio to Text</router-link>
-            <router-link to="/tamil-voice-typing">Tamil Voice Typing</router-link>
+            <router-link to="/tanglish-to-tamil/">Tanglish to Tamil</router-link>
+            <router-link to="/tamil-ocr/">Tamil OCR</router-link>
+            <router-link to="/tamil-pdf-to-text/">Tamil PDF to Text</router-link>
+            <router-link to="/tamil-audio-to-text/">Tamil Audio to Text</router-link>
+            <router-link to="/tamil-voice-typing/">Tamil Voice Typing</router-link>
           </div>
           <div class="footer-col">
             <h4 class="footer-col-title">Productivity</h4>
-            <router-link to="/tamil-subtitle-generator">Tamil Subtitle Generator</router-link>
-            <router-link to="/tamil-grammar-checker">Tamil Grammar Checker</router-link>
-            <router-link to="/tamil-documents">Tamil Documents</router-link>
-            <router-link to="/tamil-ai-tools">All Tamil AI Tools</router-link>
+            <router-link to="/tamil-subtitle-generator/">Tamil Subtitle Generator</router-link>
+            <router-link to="/tamil-grammar-checker/">Tamil Grammar Checker</router-link>
+            <router-link to="/tamil-documents/">Tamil Documents</router-link>
+            <router-link to="/tamil-ai-tools/">All Tamil AI Tools</router-link>
           </div>
           <div class="footer-col">
             <h4 class="footer-col-title">Company</h4>
-            <router-link to="/about">About</router-link>
-            <router-link to="/blog">Blog</router-link>
-            <router-link to="/contact">Contact</router-link>
-            <router-link to="/privacy">Privacy</router-link>
-            <router-link to="/terms">Terms</router-link>
+            <router-link to="/about/">About</router-link>
+            <router-link to="/blog/">Blog</router-link>
+            <router-link to="/contact/">Contact</router-link>
+            <router-link to="/privacy/">Privacy</router-link>
+            <router-link to="/terms/">Terms</router-link>
           </div>
         </div>
       </div>

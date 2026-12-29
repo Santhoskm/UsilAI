@@ -1212,7 +1212,7 @@
                 <h3>{{ editingBlogId ? 'Edit Blog Post' : 'Write New Blog Post' }}</h3>
                 <p class="card-sub">Published posts appear immediately on https://usilai.com/blog</p>
               </div>
-              <router-link to="/blog" target="_blank" class="btn-secondary-sm">View Live Blog →</router-link>
+              <router-link to="/blog/" target="_blank" class="btn-secondary-sm">View Live Blog →</router-link>
             </div>
 
             <form @submit.prevent="submitBlogPost" class="blog-admin-form">
