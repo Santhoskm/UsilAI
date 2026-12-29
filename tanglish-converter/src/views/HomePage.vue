@@ -182,7 +182,7 @@
                 </div>
                 <div class="tool-content">
                   <h4 class="tool-name">Tamil documents</h4>
-                  <p class="tool-desc">Save up to 5 persistent multi-file documents in PostgreSQL.</p>
+                  <p class="tool-desc">Write and save up to 5 Tamil documents. Pick up where you left off on any device.</p>
                 </div>
                 <div class="tool-arrow">›</div>
               </router-link>
@@ -200,7 +200,7 @@
                 </div>
                 <div class="tool-content">
                   <h4 class="tool-name">OCR text extraction</h4>
-                  <p class="tool-desc">Extract text from images and scanned documents.</p>
+                  <p class="tool-desc">Turn photos, screenshots and scanned pages into editable Tamil text.</p>
                 </div>
                 <div class="tool-arrow">›</div>
               </router-link>
@@ -219,7 +219,7 @@
                 </div>
                 <div class="tool-content">
                   <h4 class="tool-name">Audio transcription</h4>
-                  <p class="tool-desc">Convert speech to text in Tamil or English.</p>
+                  <p class="tool-desc">Upload a Tamil or English recording and get the text.</p>
                 </div>
                 <div class="tool-arrow">›</div>
               </router-link>
@@ -239,7 +239,7 @@
                 </div>
                 <div class="tool-content">
                   <h4 class="tool-name">Tamil subtitles</h4>
-                  <p class="tool-desc">Create, sync, and export SRT &amp; VTT subtitles for videos.</p>
+                  <p class="tool-desc">Create, sync and download SRT or VTT subtitles for your videos.</p>
                 </div>
                 <div class="tool-arrow">›</div>
               </router-link>

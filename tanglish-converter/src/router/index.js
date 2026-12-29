@@ -262,8 +262,8 @@ router.afterEach((to) => {
     }
     robotsTag.setAttribute('content', to.meta?.robots || defaultRobots)
 
-    // 5. Update Canonical Link (strip query strings & trailing slashes)
-    const cleanPath = to.path.replace(/\/+$/, '') || '/'
+    // 5. Update Canonical Link (match final trailing-slash URLs, no query strings)
+    const cleanPath = to.path === '/' ? '/' : `${to.path.replace(/\/+$/, '')}/`
     let canonicalTag = document.querySelector('link[rel="canonical"]')
     if (!canonicalTag) {
         canonicalTag = document.createElement('link')

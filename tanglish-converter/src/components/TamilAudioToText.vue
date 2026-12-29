@@ -386,6 +386,14 @@
         </div>
       </div>
     </div>
+
+    <AuthModal
+      :isOpen="showAuthModal"
+      title="Free Limit Reached"
+      :subtitle="authModalMessage"
+      @close="showAuthModal = false"
+      @success="onAuthSuccess"
+    />
   </div>
 </template>
 
@@ -394,10 +402,28 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 import { translateTamilToEnglishAI } from '@/services/apiService'
+import { useAuth } from '@/composables/useAuth'
+import { useGuestLimits, AUDIO_LIMIT_MESSAGE } from '@/composables/useGuestLimits'
 import { trackEvent } from '@/utils/analytics'
+import AuthModal from '@/components/AuthModal.vue'
 
 const emit = defineEmits(['text-extracted'])
 const router = useRouter()
+const { isAuthenticated } = useAuth()
+const { audioSecondsRemaining, refreshLimits, canUseAudio, consumeAudio } = useGuestLimits()
+
+const showAuthModal = ref(false)
+const authModalMessage = ref(AUDIO_LIMIT_MESSAGE)
+let unsavedAudioSeconds = 0
+
+onMounted(() => {
+  refreshLimits()
+})
+
+const onAuthSuccess = async () => {
+  showAuthModal.value = false
+  await refreshLimits()
+}
 
 // UI state
 const activeMode = ref('mic') // 'mic' | 'file'
@@ -531,6 +557,17 @@ const startRecording = async () => {
   audioError.value = null
   userRequestedStop = false
 
+  const check = await canUseAudio(1)
+  if (!check.allowed) {
+    if (check.requiresLogin) {
+      authModalMessage.value = check.message || AUDIO_LIMIT_MESSAGE
+      showAuthModal.value = true
+    } else {
+      audioError.value = check.message
+    }
+    return
+  }
+
   try {
     // 1. Request microphone access for AudioContext visualizer
     microphoneStream = await navigator.mediaDevices.getUserMedia({ audio: true })
@@ -546,10 +583,27 @@ const startRecording = async () => {
 
     // 3. Start Timer
     recordingSeconds.value = 0
+    unsavedAudioSeconds = 0
     clearInterval(timerInterval)
-    timerInterval = setInterval(() => {
+  if (unsavedAudioSeconds > 0) {
+    const remainingToSave = unsavedAudioSeconds
+    unsavedAudioSeconds = 0
+    consumeAudio(remainingToSave)
+  }
+    timerInterval = setInterval(async () => {
       if (!isPaused.value) {
         recordingSeconds.value++
+        unsavedAudioSeconds++
+        if (unsavedAudioSeconds >= 5) {
+          const toConsume = unsavedAudioSeconds
+          unsavedAudioSeconds = 0
+          await consumeAudio(toConsume)
+        }
+        if (!isAuthenticated.value && audioSecondsRemaining.value - unsavedAudioSeconds <= 0) {
+          stopRecording()
+          authModalMessage.value = AUDIO_LIMIT_MESSAGE
+          showAuthModal.value = true
+        }
       }
     }, 1000)
 
@@ -568,6 +622,11 @@ const stopRecording = () => {
   isPlaybackTranscribing.value = false
 
   clearInterval(timerInterval)
+  if (unsavedAudioSeconds > 0) {
+    const remainingToSave = unsavedAudioSeconds
+    unsavedAudioSeconds = 0
+    consumeAudio(remainingToSave)
+  }
 
   // Commit any remaining interim words into permanent text
   if (interimTranscript.value.trim()) {
@@ -751,6 +810,18 @@ const runWhisperTranscription = async () => {
     return
   }
 
+  const audioDurationSec = Math.max(1, Math.round(audioElement.value?.duration || 30))
+  const check = await canUseAudio(audioDurationSec)
+  if (!check.allowed) {
+    if (check.requiresLogin) {
+      authModalMessage.value = check.message || AUDIO_LIMIT_MESSAGE
+      showAuthModal.value = true
+    } else {
+      audioError.value = check.message
+    }
+    return
+  }
+
   // Persist key in localStorage for convenience
   localStorage.setItem('usil_whisper_api_key', key)
 
@@ -790,6 +861,7 @@ const runWhisperTranscription = async () => {
       tamilTranscript.value = transcribed
       progress.value = 100
       trackEvent('tool_used', { tool: 'tamil_audio_to_text' })
+      await consumeAudio(audioDurationSec)
 
       if (outputType.value === 'both') {
         await triggerTranslation()

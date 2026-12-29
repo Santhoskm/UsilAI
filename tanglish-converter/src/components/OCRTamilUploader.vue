@@ -158,18 +158,51 @@
         <div class="tip-chip">✓ Keep text straight & unskewed</div>
         <div class="tip-chip">✓ Avoid heavy shadows or motion blur</div>
       </div>
+      <div v-if="!isAuthenticated" class="guest-limit-note">
+        Free guest trial: <strong>{{ ocrRemaining }}</strong> of 3 daily scans remaining.
+      </div>
     </div>
+
+    <AuthModal
+      :isOpen="showAuthModal"
+      title="Free Limit Reached"
+      :subtitle="authModalMessage"
+      @close="showAuthModal = false"
+      @success="onAuthSuccess"
+    />
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTamilOCR } from '@/composables/useTamilOCR'
+import { useAuth } from '@/composables/useAuth'
+import { useGuestLimits, OCR_LIMIT_MESSAGE } from '@/composables/useGuestLimits'
 import { trackEvent } from '@/utils/analytics'
+import AuthModal from '@/components/AuthModal.vue'
 
 const router = useRouter()
 const emit = defineEmits(['text-extracted'])
+const { isAuthenticated } = useAuth()
+const { ocrRemaining, refreshLimits, canUseOCR, consumeOCR } = useGuestLimits()
+
+const showAuthModal = ref(false)
+const authModalMessage = ref(OCR_LIMIT_MESSAGE)
+const pendingExtractAfterAuth = ref(false)
+
+onMounted(() => {
+  refreshLimits()
+})
+
+const onAuthSuccess = async () => {
+  showAuthModal.value = false
+  await refreshLimits()
+  if (pendingExtractAfterAuth.value && selectedFiles.value.length > 0) {
+    pendingExtractAfterAuth.value = false
+    await processSelectedFiles()
+  }
+}
 
 const { 
   isProcessing, 
@@ -262,6 +295,18 @@ const formatFileSize = (bytes) => {
 const processSelectedFiles = async () => {
   if (selectedFiles.value.length === 0) return
 
+  const check = await canUseOCR(selectedFiles.value.length)
+  if (!check.allowed) {
+    if (check.requiresLogin) {
+      authModalMessage.value = check.message || OCR_LIMIT_MESSAGE
+      pendingExtractAfterAuth.value = true
+      showAuthModal.value = true
+    } else {
+      error.value = check.message
+    }
+    return
+  }
+
   let text = ''
   if (selectedFiles.value.length === 1) {
     text = await extractTextFromImage(selectedFiles.value[0])
@@ -273,6 +318,7 @@ const processSelectedFiles = async () => {
     extractedText.value = text
     emit('text-extracted', text)
     trackEvent('tool_used', { tool: 'tamil_ocr' })
+    await consumeOCR(selectedFiles.value.length)
   }
 }
 

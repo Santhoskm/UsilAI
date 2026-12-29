@@ -717,10 +717,9 @@ export async function deleteAdminLoginRecord(loginId) {
 export async function fetchPublicBlogPosts() {
     try {
         const response = await fetch(`${API_BASE}/blog/posts`)
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        if (!response.ok) return { posts: [] }
         return await response.json()
-    } catch (err) {
-        console.error('[Blog API] Fetch public posts failed:', err)
+    } catch {
         return { posts: [] }
     }
 }
@@ -799,9 +798,21 @@ export async function checkGrammarAI(text) {
  * Server-side Tamil OCR Vision
  */
 export async function extractTamilOCRAI({ imageBase64, mimeType = 'image/jpeg' }) {
+    const headers = { 'Content-Type': 'application/json' }
+    if (typeof window !== 'undefined') {
+        const browserId = localStorage.getItem('usil_browser_id')
+        if (browserId) headers['X-Browser-Id'] = browserId
+        try {
+            const rawUser = localStorage.getItem('usil_auth_user')
+            if (rawUser) {
+                const parsed = JSON.parse(rawUser)
+                if (parsed?.id) headers['X-User-Id'] = String(parsed.id)
+            }
+        } catch {}
+    }
     const response = await fetch(`${API_BASE}/tools/ocr`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
             image_base64: imageBase64,
             mime_type: mimeType
