@@ -5,6 +5,7 @@ import HomePage from '@/views/HomePage.vue'
 // Lazy-load secondary tool, info, and admin routes so OCR/Audio/Admin code only loads when visited
 const TanglishToTamilPage = () => import('@/views/TanglishToTamilPage.vue')
 const TamilToTanglishPage = () => import('@/views/TamilToTanglishPage.vue')
+const TamilTypewriterPage = () => import('@/views/TamilTypewriterPage.vue')
 const TanglishEditorPage = () => import('@/views/TanglishEditorPage.vue')
 const OCRPage = () => import('@/views/OCRPage.vue')
 const PdfToTextPage = () => import('@/views/PdfToTextPage.vue')
@@ -52,6 +53,16 @@ const routes = [
             title: 'Tamil to Tanglish Converter – Tamil Script to English Letters',
             description: 'Paste Tamil text and get it in English letters (Tanglish). Free Tamil to Tanglish converter for captions, chats and pronunciation.',
             keywords: 'tamil to tanglish, tamil to tanglish converter, tamil script to english letters, tamil romanization, iso 15919 tamil'
+        }
+    },
+    {
+        path: '/tamil-typewriter-keyboard',
+        name: 'TamilTypewriter',
+        component: TamilTypewriterPage,
+        meta: {
+            title: 'Tamil Typewriter Keyboard Online – Tamil99, Bamini | Usil AI',
+            description: 'Type Tamil online with the Tamil typewriter, Tamil99, Bamini or phonetic layout. On-screen keyboard, no install. Free.',
+            keywords: 'tamil typewriter keyboard, tamil99 keyboard online, bamini keyboard online, tamil new typewriter, tamil on-screen keyboard'
         }
     },
     {

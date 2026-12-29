@@ -96,6 +96,15 @@ const tools = [
     color: '#4338ca'
   },
   {
+    to: '/tamil-typewriter-keyboard/',
+    kind: 'tanglish',
+    category: 'Keyboard',
+    title: 'Tamil Typewriter Keyboard',
+    description: 'Type Tamil online using Tamil New Typewriter, Tamil99, Bamini, or Phonetic layouts with an on-screen keyboard.',
+    bg: '#eef2ff',
+    color: '#4338ca'
+  },
+  {
     to: '/tamil-ocr/',
     kind: 'ocr',
     category: 'Vision OCR',

@@ -155,6 +155,51 @@ const seoRoutes = [
     ]
   },
   {
+    route: '/tamil-typewriter-keyboard',
+    title: 'Tamil Typewriter Keyboard Online – Tamil99, Bamini | Usil AI',
+    description: 'Type Tamil online with the Tamil typewriter, Tamil99, Bamini or phonetic layout. On-screen keyboard, no install. Free.',
+    keywords: 'tamil typewriter keyboard, tamil99 keyboard online, bamini keyboard online, tamil new typewriter, tamil on-screen keyboard',
+    h1: 'Tamil Typewriter Keyboard Online',
+    intro: 'Type Tamil online with the Tamil typewriter, Tamil99, Bamini, or phonetic layout. Interactive on-screen keyboard with physical keyboard mapping, no install.',
+    features: [
+      'Switch between Typewriter (New), Tamil99, Bamini, and Phonetic layouts',
+      'Physical keyboard mapping plus clickable on-screen Tamil keycaps',
+      'Copy UTF-8 Tamil Unicode text or download as .txt for free'
+    ],
+    extraHtml: `
+      <section style="margin-top:24px;">
+        <h2>Supported Tamil Keyboard Layouts</h2>
+        <ul>
+          <li><strong>Typewriter (New):</strong> Standard Tamil Nadu Government / TNPSC / DOTE typewriting layout with automatic pre-base vowel sign reordering.</li>
+          <li><strong>Tamil99:</strong> Official Tamil Nadu Government standard where vowels attach automatically after consonants.</li>
+          <li><strong>Bamini:</strong> Classic Bamini key positions outputting clean UTF-8 Tamil Unicode text.</li>
+          <li><strong>Phonetic:</strong> Intuitive English-letter mapping for quick single-character Tamil typing.</li>
+        </ul>
+      </section>`,
+    faqs: [
+      {
+        q: 'Do I need to install Bamini or Tamil99 software on my computer?',
+        a: 'No. The keyboard runs 100% in your browser and outputs standard UTF-8 Tamil Unicode text with no install.'
+      },
+      {
+        q: 'Does this support the Tamil New Typewriter layout for exam practice?',
+        a: 'Yes. Select the Typewriter (New) tab to practice with the standard Tamil typewriter key layout and visual vowel-sign ordering.'
+      },
+      {
+        q: 'Can I switch between Tamil and English while typing?',
+        a: 'Yes. Click the Tamil Mapping toggle button above the text box to pause Tamil mapping and type English characters directly.'
+      },
+      {
+        q: 'Is the Tamil text compatible with MS Word and WhatsApp?',
+        a: 'Yes. All four layouts produce standard Tamil Unicode text that pastes cleanly into MS Word, Google Docs, WhatsApp, and email.'
+      },
+      {
+        q: 'Is the Tamil typewriter keyboard free?',
+        a: 'Yes. All four layouts, on-screen typing, copy, and .txt download are completely free with no sign-up required.'
+      }
+    ]
+  },
+  {
     route: '/tamil-ocr',
     title: 'Tamil OCR – Convert Tamil Image to Text Free | Usil AI',
     description: 'Extract Tamil text from photos, screenshots and scanned pages in seconds. Free Tamil OCR online – copy the text or download it as a document.',
@@ -549,6 +594,7 @@ function renderPrerenderedBody(item) {
         <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px;">
           <a href="/tanglish-to-tamil/" style="color:#334155;text-decoration:none;">Tanglish to Tamil</a>
           <a href="/tamil-to-tanglish/" style="color:#334155;text-decoration:none;">Tamil to Tanglish</a>
+          <a href="/tamil-typewriter-keyboard/" style="color:#334155;text-decoration:none;">Tamil Typewriter Keyboard</a>
           <a href="/tamil-ocr/" style="color:#334155;text-decoration:none;">Tamil OCR</a>
           <a href="/tamil-pdf-to-text/" style="color:#334155;text-decoration:none;">Tamil PDF to Text</a>
           <a href="/tamil-audio-to-text/" style="color:#334155;text-decoration:none;">Tamil Audio to Text</a>
