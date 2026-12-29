@@ -32,6 +32,7 @@
           <div class="footer-col">
             <h4 class="footer-col-title">Tamil Tools</h4>
             <router-link to="/tanglish-to-tamil/">Tanglish to Tamil</router-link>
+            <router-link to="/tamil-to-tanglish/">Tamil to Tanglish</router-link>
             <router-link to="/tamil-ocr/">Tamil OCR</router-link>
             <router-link to="/tamil-pdf-to-text/">Tamil PDF to Text</router-link>
             <router-link to="/tamil-audio-to-text/">Tamil Audio to Text</router-link>

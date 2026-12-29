@@ -4,6 +4,7 @@ import HomePage from '@/views/HomePage.vue'
 
 // Lazy-load secondary tool, info, and admin routes so OCR/Audio/Admin code only loads when visited
 const TanglishToTamilPage = () => import('@/views/TanglishToTamilPage.vue')
+const TamilToTanglishPage = () => import('@/views/TamilToTanglishPage.vue')
 const TanglishEditorPage = () => import('@/views/TanglishEditorPage.vue')
 const OCRPage = () => import('@/views/OCRPage.vue')
 const PdfToTextPage = () => import('@/views/PdfToTextPage.vue')
@@ -38,9 +39,19 @@ const routes = [
         name: 'TanglishToTamil',
         component: TanglishToTamilPage,
         meta: {
-            title: 'Tanglish to Tamil Converter Online — Instant Tamil Typing | Usil AI',
-            description: 'Free online Tanglish to Tamil converter. Type naturally in English phonetics and get accurate Unicode Tamil text instantly with AI transliteration.',
+            title: 'Tanglish to Tamil Converter – Free Online Typing | Usil AI',
+            description: 'Type Tamil in English letters and get Tamil script as you type. Free Tanglish to Tamil converter with voice typing, copy and download. No install.',
             keywords: 'Thanglish to Tamil typing, Tanglish to Tamil typing, English to Tamil typing, Tamil typing online, Type in Tamil, tanglish to tamil, tanglish to tamil converter, tamil phonetic keyboard'
+        }
+    },
+    {
+        path: '/tamil-to-tanglish',
+        name: 'TamilToTanglish',
+        component: TamilToTanglishPage,
+        meta: {
+            title: 'Tamil to Tanglish Converter – Tamil Script to English Letters',
+            description: 'Paste Tamil text and get it in English letters (Tanglish). Free Tamil to Tanglish converter for captions, chats and pronunciation.',
+            keywords: 'tamil to tanglish, tamil to tanglish converter, tamil script to english letters, tamil romanization, iso 15919 tamil'
         }
     },
     {
@@ -60,8 +71,8 @@ const routes = [
         name: 'OCR',
         component: OCRPage,
         meta: {
-            title: 'Tamil OCR — Extract Tamil Text from Images & Scans | Usil AI',
-            description: 'Free online Tamil OCR tool. Extract printed Tamil script from photos, documents, book pages, and newspaper clippings with high accuracy.',
+            title: 'Tamil OCR – Convert Tamil Image to Text Free | Usil AI',
+            description: 'Extract Tamil text from photos, screenshots and scanned pages in seconds. Free Tamil OCR online – copy the text or download it as a document.',
             keywords: 'tamil ocr, extract tamil text from image, tamil image to text, scanned tamil to unicode'
         }
     },
@@ -81,8 +92,8 @@ const routes = [
         name: 'AudioToText',
         component: AudioToTextPage,
         meta: {
-            title: 'Tamil Audio to Text & Speech Recognition (குரல்வழி தட்டச்சு) | Usil AI',
-            description: 'Convert spoken Tamil audio into accurate Tamil text in real time. Supports live microphone voice typing, audio file transcription, and English translation.',
+            title: 'Tamil Audio to Text – Free Speech to Text Online | Usil AI',
+            description: 'Upload a Tamil recording and get the text. Free Tamil speech to text for interviews, classes, voice notes and videos. Mixed Tamil-English works.',
             keywords: 'tamil audio to text, tamil speech to text, transcribe tamil audio, tamil dictation'
         }
     },
@@ -91,8 +102,8 @@ const routes = [
         name: 'VoiceTyping',
         component: VoiceTypingPage,
         meta: {
-            title: 'Tamil Voice Typing Online — Speak in Tamil to Type | Usil AI',
-            description: 'Free online Tamil voice typing tool. Speak into your microphone to type accurate Tamil Unicode text hands-free.',
+            title: 'Tamil Voice Typing – Speak and Type Tamil Online | Usil AI',
+            description: 'Speak in Tamil and see it typed instantly. Free Tamil voice typing in your browser – copy to WhatsApp, Word or email.',
             keywords: 'tamil voice typing, speak in tamil to type, tamil speech typing online, tamil dictation'
         }
     },
@@ -102,8 +113,8 @@ const routes = [
         name: 'SubtitleGenerator',
         component: SubtitleGeneratorPage,
         meta: {
-            title: 'Tamil Subtitle Generator (SRT & VTT) | Usil AI',
-            description: 'Generate accurate Tamil subtitles and captions for videos with AI. Export to SRT, VTT, and styled text formats.',
+            title: 'Tamil Subtitle Generator – Free SRT & VTT | Usil AI',
+            description: 'Make Tamil subtitles for your videos automatically. Edit the text and timing, then download SRT or VTT for YouTube, Instagram and Facebook.',
             keywords: 'tamil subtitle generator, auto subtitles for tamil video, tamil srt generator, tamil captions'
         }
     },
@@ -112,8 +123,8 @@ const routes = [
         name: 'GrammarChecker',
         component: GrammarCheckerPage,
         meta: {
-            title: 'Tamil Grammar & Spell Checker Online | Usil AI',
-            description: 'Check Tamil spelling, sandhi rules, and sentence grammar online with AI-powered corrections and suggestions.',
+            title: 'Tamil Grammar & Spell Checker – Free Online | Usil AI',
+            description: 'Check Tamil spelling and grammar in seconds. Fix ல, ழ, ள mix-ups, sandhi and verb errors with clear suggestions. Free Tamil grammar checker.',
             keywords: 'tamil grammar checker, tamil spell checker, tamil sandhi checker, tamil proofreading'
         }
     },

@@ -2,12 +2,11 @@
   <div class="claude-grammar-checker">
     <div class="header">
       <div class="title">
-        <span class="icon">🤖</span>
-        <h3>AI Grammar Checker (Powered by Claude)</h3>
+        <h3>AI Grammar Checker</h3>
       </div>
       <div class="status" v-if="isChecking">
         <div class="pulse"></div>
-        <span>Claude is analyzing...</span>
+        <span>Analyzing...</span>
       </div>
     </div>
 
@@ -17,7 +16,7 @@
         v-model="inputText"
         :placeholder="placeholderText"
         class="grammar-input"
-        rows="3"
+        rows="4"
       ></textarea>
       
       <div class="button-group">
@@ -26,7 +25,7 @@
           :disabled="isChecking || !inputText.trim()"
           class="btn btn-primary"
         >
-          <span v-if="!isChecking">🔍 Check with Claude</span>
+          <span v-if="!isChecking">Check Grammar</span>
           <span v-else>
             <span class="spinner"></span>
             Analyzing...
@@ -53,19 +52,19 @@
             class="correction-card"
           >
             <div class="correction-type" :class="correction.type">
-              {{ getTypeIcon(correction.type) }} {{ getTypeLabel(correction.type) }}
+              {{ getTypeLabel(correction.type) }}
             </div>
             <div class="correction-details">
               <div class="original">
-                <span class="label">❌ Before:</span>
+                <span class="label">Before:</span>
                 <span class="text">{{ correction.original }}</span>
               </div>
               <div class="corrected">
-                <span class="label">✅ After:</span>
+                <span class="label">After:</span>
                 <span class="text corrected-text">{{ correction.corrected }}</span>
               </div>
               <div class="explanation">
-                <span class="label">💡 Why:</span>
+                <span class="label">Why:</span>
                 <span class="text">{{ correction.explanation }}</span>
               </div>
             </div>
@@ -74,7 +73,7 @@
         
         <!-- Suggestions -->
         <div v-if="correctionResult.suggestions.length > 0" class="suggestions">
-          <div class="suggestions-title">📚 Learning Tips</div>
+          <div class="suggestions-title">Learning Tips</div>
           <ul>
             <li v-for="(suggestion, idx) in correctionResult.suggestions" :key="idx">
               {{ suggestion }}
@@ -85,9 +84,8 @@
       
       <!-- No Errors -->
       <div v-else class="success-message">
-        <span class="success-icon">✅</span>
         <div>
-          <strong>Perfect!</strong>
+          <strong>Perfect</strong>
           <p>No grammar issues found in your text.</p>
         </div>
       </div>
@@ -95,7 +93,7 @@
       <!-- Corrected Version -->
       <div v-if="correctionResult.correctedTanglish" class="corrected-version">
         <div class="version-header">
-          <span>📝 Corrected Version</span>
+          <span>Corrected Version</span>
           <div class="action-buttons">
             <button @click="copyText(correctionResult.correctedTanglish)" class="copy-btn">
               Copy Tanglish
@@ -127,16 +125,8 @@
 
     <!-- Error Display -->
     <div v-if="error" class="error-message">
-      <span>⚠️</span>
       <span>{{ error }}</span>
       <button @click="error = null" class="close-error">×</button>
-    </div>
-
-    <!-- API Status -->
-    <div class="api-status">
-      <span class="status-dot" :class="{ active: hasApiKey }"></span>
-      <span v-if="hasApiKey">Claude API: Connected</span>
-      <span v-else>⚠️ Claude API key not configured</span>
     </div>
   </div>
 </template>
@@ -203,18 +193,18 @@ const getTypeLabel = (type) => {
 
 <style scoped>
 .claude-grammar-checker {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 16px;
-  padding: 24px;
-  margin: 20px;
-  color: white;
+  background: transparent;
+  border-radius: 14px;
+  padding: 8px;
+  margin: 0;
+  color: #0f172a;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
   gap: 10px;
 }
@@ -225,23 +215,24 @@ const getTypeLabel = (type) => {
   gap: 10px;
 }
 
-.title .icon {
-  font-size: 28px;
-}
-
 .title h3 {
   margin: 0;
   font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .status {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255,255,255,0.2);
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #c7d2fe;
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 13px;
+  font-weight: 600;
 }
 
 .pulse {
@@ -258,50 +249,54 @@ const getTypeLabel = (type) => {
 }
 
 .input-section {
-  background: white;
-  border-radius: 12px;
-  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
   margin-bottom: 20px;
 }
 
 .grammar-input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 14px;
-  font-family: monospace;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #0f172a;
   resize: vertical;
 }
 
 .grammar-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
 .button-group {
   display: flex;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .btn {
-  padding: 8px 20px;
+  padding: 10px 20px;
   border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .btn-primary {
-  background: #667eea;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
   color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #5a67d8;
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
   transform: translateY(-1px);
 }
 

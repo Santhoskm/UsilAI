@@ -14,19 +14,108 @@
           </svg>
           <span>AI Vision OCR</span>
         </div>
-        <h1 class="tool-page-title">
-          <span class="title-primary">OCR Text</span>
-          <span class="title-gradient">Extraction</span>
-        </h1>
+        <h1 class="tool-page-title">Tamil OCR: Image to Text</h1>
         <p class="tool-page-subtitle">
-          Extract Tamil and multilingual text from images, documents, newspaper clippings, and book pages with high-fidelity Claude AI Vision.
+          Extract Tamil text from photos, screenshots, newspaper clippings, and scanned pages in seconds. Free Tamil OCR online – copy the text or open it as a document.
         </p>
       </div>
     </div>
 
+    <!-- Upload Box on Top -->
     <div class="tool-page-body">
       <OCRTamilUploader @text-extracted="handleOCRText" />
     </div>
+
+    <!-- 600+ Words SEO Guide & FAQ Below Tool -->
+    <article class="seo-guide-section">
+      <section class="guide-block">
+        <h2>Convert Tamil Images to Editable Unicode Text</h2>
+        <p>
+          Whether you are a student digitizing study notes, a researcher quoting from an old Tamil book, or a DTP operator retyping printed circulars, retyping Tamil paragraphs by hand takes hours. Usil AI's free Tamil OCR (Optical Character Recognition) reads Tamil characters directly from your image and turns them into clean, editable UTF-8 Tamil Unicode text in seconds.
+        </p>
+        <p>
+          You can try up to 3 image scans every day without creating an account, or sign in with Google for 30 free scans daily. Usil AI combines high-accuracy AI Vision OCR with a local Tesseract Tamil engine so mixed Tamil and English pages extract cleanly.
+        </p>
+      </section>
+
+      <section class="guide-block">
+        <h2>Supported File Formats</h2>
+        <p>
+          The Tamil image-to-text converter supports all common photo and screenshot formats up to 15 MB per image, and you can upload multiple images together:
+        </p>
+        <ul class="tips-list">
+          <li><strong>JPG &amp; JPEG:</strong> Ideal for mobile camera photos of book pages, notice boards, and printed letters.</li>
+          <li><strong>PNG:</strong> Best for crisp screenshots from WhatsApp, PDFs, websites, and presentations.</li>
+          <li><strong>WEBP &amp; BMP:</strong> Supported directly with no need to convert your image format beforehand.</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h2>Tips for Clear Photos &amp; High Accuracy</h2>
+        <p>
+          Following a few simple camera habits dramatically improves Tamil character recognition—especially for compound letters (உயிர்மெய் எழுத்துக்கள்) and vowel markers like கொம்பு and துணைக்கால்:
+        </p>
+        <ul class="tips-list">
+          <li><strong>Use Bright, Even Lighting:</strong> Avoid harsh flash glare or dark hand shadows falling across the Tamil lines.</li>
+          <li><strong>Keep the Page Flat &amp; Straight:</strong> Hold your phone directly above the page rather than at an angle so lines stay horizontal.</li>
+          <li><strong>Focus Sharp on the Text:</strong> Tap your phone screen to focus on the printed Tamil words before taking the photo so small dot marks (புள்ளி) remain crisp.</li>
+          <li><strong>Crop Extra Borders:</strong> If a page has heavy background clutter, crop closely around the text area before uploading.</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h2>Handwritten vs. Printed Tamil Text</h2>
+        <p>
+          <strong>Printed Tamil text</strong>—including textbooks, Tamil newspapers, magazines, receipts, and typed office documents—achieves the highest accuracy because letter shapes are uniform and cleanly spaced. Both the AI Vision engine and Local Tesseract handle printed fonts reliably.
+        </p>
+        <p>
+          <strong>Handwritten Tamil notes</strong> vary widely by handwriting style. Clear, neatly spaced block handwriting with distinct vowel strokes works best with the <strong>AI Vision (High Accuracy)</strong> mode selected, while rushed or overlapping cursive notes may need a quick review in the editor afterward.
+        </p>
+      </section>
+
+      <section class="guide-block">
+        <h2>How to Copy Extracted Tamil Text into MS Word or WhatsApp</h2>
+        <p>
+          Once extraction finishes, your Tamil text appears in an editable preview box. Click <strong>Copy Text</strong> to copy the standard Tamil Unicode text to your clipboard, then paste it directly into Microsoft Word, Google Docs, WhatsApp, or Gmail. You can also click <strong>Open in Tanglish Editor</strong> to format headings, fix spelling, or export as a printable PDF document.
+        </p>
+      </section>
+
+      <section class="guide-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Is Tamil OCR free to use without login?</h3>
+            <p>
+              Yes. You can scan up to 3 Tamil images every day without logging in. Sign in with Google anytime to unlock 30 free scans per day.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Which image formats does Usil AI Tamil OCR support?</h3>
+            <p>
+              You can upload JPG, JPEG, PNG, WEBP, and BMP images up to 15 MB each, including multiple images in one batch.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Does it extract both Tamil and English from the same image?</h3>
+            <p>
+              Yes. Both AI Vision and our Tamil+English OCR engine recognize bilingual pages containing mixed Tamil and English words, numbers, and dates.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I paste the extracted Tamil text into MS Word?</h3>
+            <p>
+              Yes. Usil AI outputs standard UTF-8 Tamil Unicode text, so it pastes cleanly into Microsoft Word, Google Docs, WhatsApp, and any modern app without font issues.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Can it read handwritten Tamil notes?</h3>
+            <p>
+              Neat, clearly written Tamil notes can be extracted using AI Vision mode, though printed Tamil books, newspapers, and PDFs always deliver the highest accuracy.
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
   </div>
 </template>
 
@@ -48,7 +137,7 @@ const handleOCRText = (text) => {
 .tool-page-container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 36px 24px 60px 24px;
+  padding: 36px 24px 72px 24px;
 }
 
 .tool-page-header {
@@ -75,10 +164,6 @@ const handleOCRText = (text) => {
   color: var(--text-main);
   background: var(--toolbar-btn-hover);
   transform: translateX(-2px);
-}
-
-.back-arrow {
-  font-size: 15px;
 }
 
 .tool-header-content {
@@ -112,54 +197,91 @@ const handleOCRText = (text) => {
   letter-spacing: -0.02em;
   line-height: 1.15;
   margin: 0;
-}
-
-.title-primary {
-  color: var(--text-main);
-  margin-right: 10px;
-}
-
-.title-gradient {
-  background: linear-gradient(135deg, #818cf8, #c084fc);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-main, #0f172a);
 }
 
 .tool-page-subtitle {
-  font-size: 15.5px;
   color: var(--text-sub);
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 720px;
   margin: 0;
-  max-width: 650px;
-  line-height: 1.5;
 }
 
-.tool-page-body {
-  width: 100%;
+.seo-guide-section {
+  margin-top: 48px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.guide-block h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.015em;
+}
+
+.guide-block p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0 0 12px 0;
+}
+
+.tips-list {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #475569;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.faq-item {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.faq-item h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px 0;
+}
+
+.faq-item p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #475569;
 }
 
 @media (max-width: 768px) {
-  .tool-page-container {
-    padding: 16px 14px 40px 14px;
-  }
   .tool-page-title {
     font-size: 28px;
   }
-  .tool-page-subtitle {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 480px) {
-  .tool-page-container {
-    padding: 12px 10px 32px 10px;
-  }
-  .tool-page-title {
-    font-size: 24px;
-  }
-  .back-pill-btn {
-    padding: 6px 12px;
-    font-size: 12.5px;
-    margin-bottom: 14px;
+  .seo-guide-section {
+    padding: 24px 18px;
   }
 }
 </style>

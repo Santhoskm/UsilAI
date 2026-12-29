@@ -407,6 +407,12 @@ import { useGuestLimits, AUDIO_LIMIT_MESSAGE } from '@/composables/useGuestLimit
 import { trackEvent } from '@/utils/analytics'
 import AuthModal from '@/components/AuthModal.vue'
 
+const props = defineProps({
+  toolName: {
+    type: String,
+    default: 'audio'
+  }
+})
 const emit = defineEmits(['text-extracted'])
 const router = useRouter()
 const { isAuthenticated } = useAuth()
@@ -645,7 +651,7 @@ const stopRecording = () => {
   cleanupAudioVisualizer()
 
   if (tamilTranscript.value.trim()) {
-    trackEvent('tool_used', { tool: 'tamil_voice_typing' })
+    trackEvent('tool_used', { tool: props.toolName })
   }
 
   // Auto-translate if Tamil text exists and 'both' is selected
@@ -860,7 +866,7 @@ const runWhisperTranscription = async () => {
       transcriptAccumulated.value = transcribed
       tamilTranscript.value = transcribed
       progress.value = 100
-      trackEvent('tool_used', { tool: 'tamil_audio_to_text' })
+      trackEvent('tool_used', { tool: 'audio' })
       await consumeAudio(audioDurationSec)
 
       if (outputType.value === 'both') {

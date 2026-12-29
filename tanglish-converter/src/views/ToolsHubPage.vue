@@ -87,6 +87,15 @@ const tools = [
     color: '#4338ca'
   },
   {
+    to: '/tamil-to-tanglish/',
+    kind: 'tanglish',
+    category: 'Romanization',
+    title: 'Tamil to Tanglish Converter',
+    description: 'Paste Tamil script and get readable English letters (Tanglish) or ISO 15919 transliteration.',
+    bg: '#eef2ff',
+    color: '#4338ca'
+  },
+  {
     to: '/tamil-ocr/',
     kind: 'ocr',
     category: 'Vision OCR',
