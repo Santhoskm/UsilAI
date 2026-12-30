@@ -1,6 +1,6 @@
 <template>
   <div class="info-page-container">
-    <!-- Minimalist Editorial Header -->
+    <!-- Minimalist Editorial Header (matching BlogPage) -->
     <header class="info-header">
       <div class="info-eyebrow">{{ pageData.eyebrow }}</div>
       <h1 class="info-title">{{ pageData.title }}</h1>
@@ -17,61 +17,48 @@
       </nav>
     </header>
 
-    <!-- Legal / Document Layout (Privacy & Terms) -->
-    <div v-if="isLegal" class="legal-document-card">
+    <!-- Editorial Feed Layout (No Boxes, matching BlogPage) -->
+    <div class="editorial-feed">
       <section
         v-for="(section, idx) in pageData.sections"
         :key="idx"
-        class="legal-section"
+        class="editorial-row"
       >
-        <div class="legal-section-num">{{ String(idx + 1).padStart(2, '0') }}</div>
-        <div class="legal-section-body">
-          <h2 class="section-heading">{{ section.heading }}</h2>
-          <p v-for="(para, pIdx) in section.paragraphs" :key="pIdx" class="section-para">
+        <div class="row-meta-col">
+          <span class="row-number">{{ String(idx + 1).padStart(2, '0') }}</span>
+          <span v-if="section.tag" class="row-tag">{{ section.tag }}</span>
+          <span v-else class="row-tag">{{ pageData.eyebrow }}</span>
+        </div>
+
+        <div class="row-content-col">
+          <h2 class="row-heading">{{ section.heading }}</h2>
+
+          <p v-for="(para, pIdx) in section.paragraphs" :key="pIdx" class="row-para">
             {{ para }}
           </p>
-          <ul v-if="section.bullets && section.bullets.length" class="legal-list">
+
+          <ul v-if="section.bullets && section.bullets.length" class="editorial-list">
             <li v-for="(item, bIdx) in section.bullets" :key="bIdx">{{ item }}</li>
           </ul>
+
+          <div v-if="section.email" class="row-link-wrap">
+            <a :href="`mailto:${section.email}`" class="editorial-link">
+              {{ section.email }} →
+            </a>
+          </div>
+
+          <div v-if="section.actionTo" class="row-link-wrap">
+            <router-link :to="section.actionTo" class="editorial-link">
+              {{ section.actionLabel }} →
+            </router-link>
+          </div>
         </div>
       </section>
     </div>
 
-    <!-- Editorial Card Grid (About, Blog, Contact) -->
-    <div v-else class="info-sections-grid">
-      <article
-        v-for="(section, idx) in pageData.sections"
-        :key="idx"
-        class="info-section-card"
-      >
-        <div v-if="section.tag" class="section-tag">{{ section.tag }}</div>
-        <h2 class="section-heading">{{ section.heading }}</h2>
-
-        <p v-for="(para, pIdx) in section.paragraphs" :key="pIdx" class="section-para">
-          {{ para }}
-        </p>
-
-        <ul v-if="section.bullets && section.bullets.length" class="editorial-list">
-          <li v-for="(item, bIdx) in section.bullets" :key="bIdx">{{ item }}</li>
-        </ul>
-
-        <div v-if="section.email" class="section-email-box">
-          <a :href="`mailto:${section.email}`" class="email-link">
-            {{ section.email }}
-          </a>
-        </div>
-
-        <div v-if="section.actionTo" class="section-action">
-          <router-link :to="section.actionTo" class="section-action-link">
-            {{ section.actionLabel }}
-          </router-link>
-        </div>
-      </article>
-    </div>
-
-    <!-- Clean Bottom CTA Bar -->
-    <div class="info-cta-bar">
-      <div class="cta-text-block">
+    <!-- Clean Bottom Callout -->
+    <footer class="info-footer-callout">
+      <div>
         <h3>Usil AI Tamil Productivity Suite</h3>
         <p>Start typing Tanglish to Tamil or explore our OCR, voice typing, and subtitle tools.</p>
       </div>
@@ -79,7 +66,7 @@
         <router-link to="/" class="cta-btn-primary">Open Tanglish Editor</router-link>
         <router-link to="/tamil-ai-tools/" class="cta-btn-secondary">All Tamil AI Tools</router-link>
       </div>
-    </div>
+    </footer>
   </div>
 </template>
 
@@ -88,11 +75,6 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
-
-const isLegal = computed(() => {
-  const key = route.meta?.pageKey
-  return key === 'privacy' || key === 'terms'
-})
 
 const pages = {
   about: {
@@ -120,41 +102,6 @@ const pages = {
           'Tamil speech-to-text audio transcription and live voice typing',
           'Tamil video subtitle generation (SRT and VTT) and AI grammar checking'
         ]
-      }
-    ]
-  },
-  blog: {
-    eyebrow: 'Resources',
-    title: 'Guides & Articles',
-    subtitle: 'Practical documentation and workflows for Tanglish typing, Tamil OCR digitization, voice dictation, and video subtitling.',
-    sections: [
-      {
-        tag: 'Typing Guide · 3 min read',
-        heading: 'How to Type Tamil Fast Using Tanglish',
-        paragraphs: [
-          'Traditional Tamil keyboard layouts require memorizing key positions. With phonetic Tanglish typing, you write words as they sound in English—such as "vanakkam" or "tamil nadu"—and convert them into pure Tamil Unicode on space.',
-          'Use the Tanglish editor to review contextual word suggestions and apply grammar checks automatically.'
-        ],
-        actionTo: '/tanglish-to-tamil',
-        actionLabel: 'Open Tanglish Converter'
-      },
-      {
-        tag: 'OCR Workflow · 4 min read',
-        heading: 'Digitizing Printed Tamil Books & PDFs',
-        paragraphs: [
-          'Scanned Tamil books, archival documents, and newspaper clippings cannot be edited directly. Upload your image or PDF page to extract clean Unicode Tamil text ready for editing, quoting, or archiving.'
-        ],
-        actionTo: '/tamil-ocr',
-        actionLabel: 'Open Tamil OCR'
-      },
-      {
-        tag: 'Video Production · 3 min read',
-        heading: 'Creating Synced Tamil Subtitles (SRT & VTT)',
-        paragraphs: [
-          'Accurate Tamil captions improve viewer retention and accessibility across YouTube, educational courses, and social video. Generate, edit, and export standards-compliant SRT and VTT subtitle files.'
-        ],
-        actionTo: '/tamil-subtitle-generator',
-        actionLabel: 'Open Subtitle Generator'
       }
     ]
   },
@@ -188,6 +135,7 @@ const pages = {
     metaLine: 'Last updated: December 1, 2026',
     sections: [
       {
+        tag: 'Data Handling',
         heading: 'Information We Process',
         paragraphs: [
           'Usil AI processes the Tanglish text, images, PDFs, and audio files you submit solely to perform the requested transliteration, OCR extraction, transcription, or grammar check.',
@@ -195,6 +143,7 @@ const pages = {
         ]
       },
       {
+        tag: 'Security',
         heading: 'Authentication & Browser Storage',
         paragraphs: [
           'We use Google Identity Services for authentication and local browser storage to maintain your active session, interface preferences, and usage credit balance.'
@@ -206,10 +155,12 @@ const pages = {
         ]
       },
       {
+        tag: 'Inquiries',
         heading: 'Contact Regarding Privacy',
         paragraphs: [
-          'If you have questions about data handling or account deletion, please contact us at support@usilai.com.'
-        ]
+          'If you have questions about data handling or account deletion, please contact us directly.'
+        ],
+        email: 'support@usilai.com'
       }
     ]
   },
@@ -220,6 +171,7 @@ const pages = {
     metaLine: 'Last updated: December 1, 2026',
     sections: [
       {
+        tag: 'Usage',
         heading: 'Acceptable Use & Content Ownership',
         paragraphs: [
           'Usil AI is provided for personal, academic, and commercial Tamil content creation. You retain full ownership and rights to all text, documents, and subtitles you create using the platform.',
@@ -227,12 +179,14 @@ const pages = {
         ]
       },
       {
+        tag: 'Accuracy',
         heading: 'AI Output & Service Availability',
         paragraphs: [
           'Automated transliteration, OCR, grammar checking, and speech-to-text outputs are provided on an as-is basis to assist your workflow. Please review critical legal, academic, or official publications prior to release.'
         ]
       },
       {
+        tag: 'Revisions',
         heading: 'Updates to Terms',
         paragraphs: [
           'We may update these terms periodically to reflect new features or legal requirements. Continued use of Usil AI constitutes acceptance of the updated terms.'
@@ -250,40 +204,39 @@ const pageData = computed(() => {
 
 <style scoped>
 .info-page-container {
-  max-width: 1080px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 48px 24px 72px;
+  padding: 48px 24px 88px 24px;
 }
 
 .info-header {
-  padding-bottom: 24px;
-  margin-bottom: 32px;
+  padding-bottom: 32px;
   border-bottom: 1px solid #e2e8f0;
 }
 
 .info-eyebrow {
   font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #4f46e5;
   margin-bottom: 10px;
 }
 
 .info-title {
-  font-size: 38px;
+  font-size: 40px;
   font-weight: 800;
-  color: var(--text-main, #0f172a);
-  margin: 0 0 12px 0;
   letter-spacing: -0.025em;
   line-height: 1.15;
+  color: #0f172a;
+  margin: 0 0 12px 0;
 }
 
 .info-subtitle {
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.65;
-  color: var(--text-sub, #475569);
-  max-width: 700px;
+  color: #475569;
+  max-width: 660px;
   margin: 0;
 }
 
@@ -302,13 +255,13 @@ const pageData = computed(() => {
 }
 
 .info-tab {
-  padding: 7px 15px;
-  border-radius: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
   font-size: 13.5px;
   font-weight: 600;
-  color: #475569;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
   text-decoration: none;
   transition: all 0.15s ease;
 }
@@ -320,173 +273,119 @@ const pageData = computed(() => {
 
 .info-tab.active {
   background: #0f172a;
-  color: #ffffff;
   border-color: #0f172a;
+  color: #ffffff;
 }
 
-/* Editorial Grid */
-.info-sections-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  margin-bottom: 36px;
-}
-
-.info-section-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 28px;
+/* Editorial Feed (No Boxes) */
+.editorial-feed {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.info-section-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+.editorial-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  padding: 36px 0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.section-tag {
-  font-size: 11.5px;
+.editorial-row:last-child {
+  border-bottom: none;
+}
+
+.row-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.row-number {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-tag {
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #4f46e5;
 }
 
-.section-heading {
-  font-size: 20px;
-  font-weight: 700;
+.row-heading {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: #0f172a;
-  margin: 0;
-  letter-spacing: -0.01em;
+  margin: 0 0 12px 0;
 }
 
-.section-para {
-  font-size: 15px;
-  line-height: 1.7;
+.row-para {
+  font-size: 15.5px;
+  line-height: 1.75;
   color: #475569;
-  margin: 0;
+  margin: 0 0 14px 0;
+}
+
+.row-para:last-child {
+  margin-bottom: 0;
 }
 
 .editorial-list {
-  margin: 4px 0 0 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  color: #475569;
-  font-size: 14.5px;
-  line-height: 1.6;
-}
-
-.section-email-box {
-  margin-top: 6px;
-}
-
-.email-link {
-  display: inline-block;
-  padding: 9px 16px;
-  border-radius: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #0f172a;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.email-link:hover {
-  border-color: #4f46e5;
-  color: #4f46e5;
-}
-
-.section-action {
-  margin-top: auto;
-  padding-top: 10px;
-}
-
-.section-action-link {
-  font-size: 14px;
-  font-weight: 600;
-  color: #4f46e5;
-  text-decoration: none;
-}
-
-.section-action-link:hover {
-  text-decoration: underline;
-}
-
-/* Legal Document Layout */
-.legal-document-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 12px 32px;
-  margin-bottom: 36px;
-}
-
-.legal-section {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 16px;
-  padding: 24px 0;
-  border-bottom: 1px solid #f1f5f9;
-}
-
-.legal-section:last-child {
-  border-bottom: none;
-}
-
-.legal-section-num {
-  font-size: 13px;
-  font-weight: 700;
-  color: #94a3b8;
-  padding-top: 4px;
-}
-
-.legal-section-body {
+  margin: 10px 0 0 0;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #334155;
 }
 
-.legal-list {
-  margin: 4px 0 0 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  color: #475569;
-  font-size: 15px;
-  line-height: 1.65;
+.row-link-wrap {
+  margin-top: 14px;
 }
 
-/* Bottom CTA Bar */
-.info-cta-bar {
+.editorial-link {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+.editorial-link:hover {
+  text-decoration: underline;
+}
+
+/* Bottom Callout matching BlogPage reader-tool-callout */
+.info-footer-callout {
+  margin-top: 24px;
+  padding: 24px 28px;
+  border-radius: 12px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 24px 28px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  flex-wrap: wrap;
 }
 
-.cta-text-block h3 {
-  font-size: 17px;
+.info-footer-callout h3 {
+  font-size: 18px;
   font-weight: 700;
   color: #0f172a;
   margin: 0 0 4px 0;
 }
 
-.cta-text-block p {
-  font-size: 14px;
+.info-footer-callout p {
+  font-size: 14.5px;
   color: #475569;
   margin: 0;
 }
@@ -497,19 +396,14 @@ const pageData = computed(() => {
   gap: 10px;
 }
 
-.cta-btn-primary,
-.cta-btn-secondary {
-  padding: 9px 18px;
-  border-radius: 8px;
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.15s ease;
-}
-
 .cta-btn-primary {
+  padding: 10px 20px;
+  border-radius: 8px;
   background: #4f46e5;
   color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .cta-btn-primary:hover {
@@ -517,28 +411,31 @@ const pageData = computed(() => {
 }
 
 .cta-btn-secondary {
+  padding: 10px 20px;
+  border-radius: 8px;
   background: #ffffff;
-  color: #0f172a;
   border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .cta-btn-secondary:hover {
   border-color: #94a3b8;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   .info-page-container {
-    padding: 32px 16px 56px;
+    padding: 32px 18px 64px 18px;
   }
   .info-title {
-    font-size: 28px;
+    font-size: 30px;
   }
-  .legal-document-card {
-    padding: 8px 20px;
-  }
-  .legal-section {
+  .editorial-row {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 12px;
+    padding: 28px 0;
   }
 }
 </style>
